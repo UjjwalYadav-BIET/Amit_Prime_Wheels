@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Contact Us — Amit Prime Wheels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .contact-hero { background:linear-gradient(135deg,#1C1C1E 0%,#2D2820 100%);padding:120px 0 72px;position:relative;overflow:hidden; }
+    .contact-hero-diagonal { position:absolute;bottom:-2px;left:0;right:0;z-index:2; }
+    .contact-grid { display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start;margin-bottom:60px; }
+    .contact-info-panel { background:var(--charcoal);border-radius:var(--radius-xl);padding:36px;color:var(--white);position:sticky;top:90px; }
+    .contact-info-panel h2 { color:var(--white);margin-bottom:8px;font-size:1.6rem; }
+    .contact-info-panel > p { color:rgba(255,255,255,0.55);margin-bottom:32px;font-size:0.9rem; }
+    .c-info-item { display:flex;gap:16px;align-items:flex-start;margin-bottom:24px; }
+    .c-info-icon { width:44px;height:44px;border-radius:11px;background:rgba(232,82,26,0.15);border:1px solid rgba(232,82,26,0.25);display:flex;align-items:center;justify-content:center;color:var(--saffron);font-size:1rem;flex-shrink:0; }
+    .c-info-label { font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.35);margin-bottom:3px; }
+    .c-info-val { color:rgba(255,255,255,0.9);font-size:0.9rem;font-weight:500; }
+    .c-info-sub { font-size:0.78rem;color:rgba(255,255,255,0.45);margin-top:2px; }
+    .contact-divider { height:1px;background:rgba(255,255,255,0.07);margin:24px 0; }
+    .social-icons-row { display:flex;gap:10px; }
+    .c-social-btn { width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.55);font-size:1rem;text-decoration:none;transition:var(--transition); }
+    .c-social-btn:hover { background:var(--saffron);color:var(--white);border-color:var(--saffron);transform:translateY(-3px); }
+    .c-social-btn.fb:hover { background:#1877F2;border-color:#1877F2; }
+    .c-social-btn.ig:hover { background:linear-gradient(135deg,#E1306C,#F77737,#FCAF45);border-color:#E1306C; }
+    .c-social-btn.tw:hover { background:#1DA1F2;border-color:#1DA1F2; }
+    .c-social-btn.li:hover { background:#0A66C2;border-color:#0A66C2; }
+    .c-social-btn.yt:hover { background:#FF0000;border-color:#FF0000; }
+    .contact-hours { background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:16px;margin-top:24px; }
+    .contact-hours-title { font-size:0.7rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.3);margin-bottom:10px; }
+    .hours-row { display:flex;justify-content:space-between;font-size:0.82rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05); }
+    .hours-row:last-child { border-bottom:none; }
+    .hours-day { color:rgba(255,255,255,0.5); }
+    .hours-time { color:rgba(255,255,255,0.85);font-weight:500; }
+    .contact-form-panel { background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:40px;box-shadow:var(--shadow-md); }
+    .contact-form-title { font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;margin-bottom:6px; }
+    .contact-form-subtitle { font-size:0.88rem;color:var(--charcoal-soft);margin-bottom:28px; }
+    .subject-pills { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px; }
+    .subject-pill { padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--white);font-size:0.8rem;font-weight:600;cursor:pointer;transition:var(--transition);color:var(--charcoal-soft); }
+    .subject-pill:hover,.subject-pill.active { background:var(--saffron-pale);border-color:rgba(232,82,26,0.3);color:var(--saffron); }
+    .char-count { font-size:0.72rem;color:var(--charcoal-soft);text-align:right;margin-top:4px; }
+    .map-section { background:var(--white);border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm); }
+    .map-header { padding:20px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px; }
+    .map-header h3 { font-size:1rem;font-weight:700; }
+    .map-iframe-wrap { height:380px;width:100%; }
+    .map-iframe-wrap iframe { width:100%;height:100%;border:none; }
+    .cities-contact-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:16px; }
+    .city-contact-card { background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;text-align:center;transition:var(--transition-slow); }
+    .city-contact-card:hover { transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(232,82,26,0.2); }
+    .city-emoji-big { font-size:2rem;display:block;margin-bottom:8px; }
+    .city-cname { font-weight:700;font-size:0.95rem;margin-bottom:3px; }
+    .city-cphone { font-size:0.78rem;color:var(--saffron);font-weight:600; }
+    .city-cavail { font-size:0.72rem;color:var(--charcoal-soft);margin-top:2px; }
+    .success-msg { display:none;text-align:center;padding:40px 20px; }
+    .success-msg.show { display:block; }
+    @media(max-width:900px){.contact-grid{grid-template-columns:1fr}.contact-info-panel{position:static}.cities-contact-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.cities-contact-grid{grid-template-columns:1fr 1fr}.social-icons-row{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">🚗 Amit <span>Prime</span> Wheels<div class="loader-bar"><div class="loader-bar-fill"></div></div></div></div>
+
+<nav class="navbar hero-nav" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="logo-badge">🚗</div>Amit <span class="brand-accent">Prime</span> Wheels</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html">Home</a></li><li><a href="cars.html">Cars</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i><span class="theme-label">Dark</span></button>
+      <a href="login.html" class="btn btn-outline-white btn-sm">Login</a>
+      <a href="login.html?tab=register" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="navbar-toggle" onclick="document.getElementById('mobile-nav').classList.add('open');document.body.style.overflow='hidden'"><i class="fas fa-bars"></i></button>
+    </div>
+  </div></div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <span class="mobile-nav-logo">Amit <span>Prime</span></span>
+  <button class="mobile-nav-close" onclick="document.getElementById('mobile-nav').classList.remove('open');document.body.style.overflow=''"><i class="fas fa-times"></i></button>
+  <a href="index.html">Home</a><a href="cars.html">Cars</a>
+  <a href="about.html">About</a><a href="contact.html" class="active">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div style="position:absolute;inset:0;opacity:0.03;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.8) 1px,transparent 0);background-size:28px 28px"></div>
+  <div style="position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(232,82,26,0.12) 0%,transparent 70%)"></div>
+  <div class="contact-hero-diagonal"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 70 L1440 0 L1440 70 Z" fill="#FAF8F3"/></svg></div>
+  <div class="container" style="position:relative;z-index:3;padding-top:10px">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Contact</span></div>
+    <div style="max-width:560px;margin-top:16px">
+      <div class="hero-eyebrow" style="color:var(--gold-light);background:rgba(255,255,255,0.06);border-color:rgba(200,146,42,0.4)">We're Here to Help</div>
+      <h1 style="color:var(--white);margin:16px 0;font-size:clamp(2rem,4vw,3rem)">Get in <em style="color:var(--saffron);font-style:italic">Touch</em></h1>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.98rem;line-height:1.75;margin-bottom:28px">Our team is available 24/7 to answer questions, help with bookings, or handle any concerns. We typically respond within 30 minutes.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="tel:+917007305925" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+        <a href="mailto:ujjwal.y3573@gmail.com" class="btn btn-outline-white"><i class="fas fa-envelope"></i> Email Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="padding:60px 24px 80px">
+
+  <!-- MAIN CONTACT GRID -->
+  <div class="contact-grid">
+
+    <!-- LEFT: Info Panel -->
+    <div>
+      <div class="contact-info-panel animate-up">
+        <h2>Contact <em style="color:var(--saffron);font-style:italic">Details</em></h2>
+        <p>Reach us through any of the channels below</p>
+
+        <div class="c-info-item">
+          <div class="c-info-icon"><i class="fas fa-building"></i></div>
+          <div>
+            <div class="c-info-label">Business Name</div>
+            <div class="c-info-val">Amit Prime Wheels</div>
+            <div class="c-info-sub">Premium Car Rental Services, India</div>
+          </div>
+        </div>
+        <div class="c-info-item">
+          <div class="c-info-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="c-info-label">Phone / WhatsApp</div>
+            <div class="c-info-val"><a href="tel:+917007305925" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--saffron)'" onmouseout="this.style.color='rgba(255,255,255,0.9)'">+91 70073 05925</a></div>
+            <div class="c-info-sub">Available 24/7 · WhatsApp also available</div>
+          </div>
+        </div>
+        <div class="c-info-item">
+          <div class="c-info-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="c-info-label">Email</div>
+            <div class="c-info-val" style="word-break:break-all"><a href="mailto:ujjwal.y3573@gmail.com" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--saffron)'" onmouseout="this.style.color='rgba(255,255,255,0.9)'">ujjwal.y3573@gmail.com</a></div>
+            <div class="c-info-sub">Response within 2 business hours</div>
+          </div>
+        </div>
+        <div class="c-info-item">
+          <div class="c-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="c-info-label">Service Area</div>
+            <div class="c-info-val">Pan India</div>
+            <div class="c-info-sub">Delhi · Mumbai · Bangalore · Hyderabad · Lucknow · Kolkata · Chennai</div>
+          </div>
+        </div>
+        <div class="c-info-item">
+          <div class="c-info-icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <div class="c-info-label">WhatsApp Business</div>
+            <div class="c-info-val"><a href="https://wa.me/917007305925" target="_blank" style="color:rgba(255,255,255,0.9);text-decoration:none">Chat on WhatsApp</a></div>
+            <div class="c-info-sub">Instant replies during business hours</div>
+          </div>
+        </div>
+
+        <div class="contact-divider"></div>
+        <div style="margin-bottom:16px">
+          <div class="c-info-label" style="margin-bottom:12px">Follow Us</div>
+          <div class="social-icons-row">
+            <a href="https://facebook.com" target="_blank" class="c-social-btn fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" class="c-social-btn ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank" class="c-social-btn tw" title="Twitter / X"><i class="fab fa-twitter"></i></a>
+            <a href="https://linkedin.com" target="_blank" class="c-social-btn li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://youtube.com" target="_blank" class="c-social-btn yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-hours">
+          <div class="contact-hours-title">⏰ Business Hours</div>
+          <div class="hours-row"><span class="hours-day">Mon – Fri</span><span class="hours-time">8:00 AM – 10:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 8:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day" style="color:var(--saffron)">Emergency / 24/7</span><span class="hours-time" style="color:var(--saffron)">Always Available</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Contact Form -->
+    <div class="animate-up anim-delay-1">
+      <div class="contact-form-panel">
+        <!-- Form -->
+        <div id="contact-form-section">
+          <div class="contact-form-title">Send Us a <em style="color:var(--saffron)">Message</em></div>
+          <p class="contact-form-subtitle">Fill out the form and we'll get back to you within 30 minutes</p>
+
+          <!-- Subject pills -->
+          <div style="margin-bottom:16px">
+            <label class="form-label">What's this about?</label>
+            <div class="subject-pills" id="subject-pills">
+              <div class="subject-pill active" data-subject="General Inquiry" onclick="selectSubject(this)">General Inquiry</div>
+              <div class="subject-pill" data-subject="Booking Help" onclick="selectSubject(this)">🔖 Booking Help</div>
+              <div class="subject-pill" data-subject="Cancellation / Refund" onclick="selectSubject(this)">💸 Refund</div>
+              <div class="subject-pill" data-subject="Fleet & Availability" onclick="selectSubject(this)">🚗 Fleet</div>
+              <div class="subject-pill" data-subject="Partnership" onclick="selectSubject(this)">🤝 Partnership</div>
+              <div class="subject-pill" data-subject="Complaint" onclick="selectSubject(this)">⚠️ Complaint</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Your Name *</label>
+              <div class="input-group"><i class="fas fa-user input-group-icon"></i><input type="text" class="form-control" id="c-name" placeholder="Full name"/></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <div class="input-group"><i class="fas fa-phone input-group-icon"></i><input type="tel" class="form-control" id="c-phone" placeholder="+91 XXXXX XXXXX"/></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <div class="input-group"><i class="fas fa-envelope input-group-icon"></i><input type="email" class="form-control" id="c-email" placeholder="your@email.com"/></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-control" id="c-subject" placeholder="Brief subject line…" value="General Inquiry"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Message *</label>
+            <textarea class="form-control" id="c-message" placeholder="Tell us how we can help you…" rows="5" oninput="updateCharCount(this)"></textarea>
+            <div class="char-count"><span id="char-count">0</span>/1000 characters</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Contact Method</label>
+            <select class="form-control" id="c-contact-pref">
+              <option>Email</option>
+              <option>Phone Call</option>
+              <option>WhatsApp</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.83rem;color:var(--charcoal-soft);margin-bottom:22px;cursor:pointer">
+            <input type="checkbox" id="c-privacy" style="accent-color:var(--saffron);margin-top:3px"/>
+            <span>I consent to Amit Prime Wheels storing my contact information to respond to this inquiry. See our <a href="#" style="color:var(--saffron)">Privacy Policy</a>.</span>
+          </label>
+          <button class="btn btn-primary btn-block btn-lg" onclick="submitContactForm()">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;font-size:0.78rem;color:var(--charcoal-soft)">
+            <i class="fas fa-lock" style="color:var(--saffron)"></i>
+            Your data is secure. We never share it with third parties.
+          </div>
+        </div>
+
+        <!-- Success State -->
+        <div class="success-msg" id="contact-success">
+          <div style="font-size:3.5rem;margin-bottom:16px">🎉</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:8px">Message Sent!</h3>
+          <p style="color:var(--charcoal-soft);margin-bottom:24px">Thank you for reaching out. Our team will get back to you within 30 minutes during business hours.</p>
+          <div style="background:var(--ivory);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px;text-align:left">
+            <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:var(--charcoal-soft);margin-bottom:12px">Your Reference</div>
+            <div style="font-family:'Courier New',monospace;font-size:1rem;font-weight:700;color:var(--saffron)" id="contact-ref-id">CQ-2024-XXXXX</div>
+            <div style="font-size:0.8rem;color:var(--charcoal-soft);margin-top:6px">A copy has been sent to your email</div>
+          </div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" onclick="resetContactForm()"><i class="fas fa-redo"></i> Send Another</button>
+            <a href="cars.html" class="btn btn-primary btn-sm"><i class="fas fa-car"></i> Browse Cars</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP SECTION -->
+  <div class="animate-up" style="margin-bottom:60px">
+    <div class="map-section">
+      <div class="map-header">
+        <div style="width:36px;height:36px;border-radius:8px;background:var(--saffron-pale);display:flex;align-items:center;justify-content:center;color:var(--saffron)"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <h3>Our Location — Delhi HQ</h3>
+          <p style="font-size:0.8rem;margin:0">Connaught Place, New Delhi — 110001</p>
+        </div>
+        <a href="https://maps.google.com/?q=Connaught+Place,+New+Delhi" target="_blank" class="btn btn-ghost btn-sm" style="margin-left:auto"><i class="fas fa-external-link-alt"></i> Open in Maps</a>
+      </div>
+      <div class="map-iframe-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.0766574566374!2d77.21837!3d28.633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd37b741d057%3A0xcdee88e47393c3f1!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Amit Prime Wheels HQ">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- CITY CONTACTS -->
+  <div class="animate-up">
+    <div style="text-align:center;margin-bottom:32px">
+      <div class="eyebrow">City Offices</div>
+      <h2 class="section-title" style="font-size:1.8rem">Find Us in <em>Your City</em></h2>
+      <div class="title-underline centered"></div>
+    </div>
+    <div class="cities-contact-grid">
+      <div class="city-contact-card">
+        <span class="city-emoji-big">🏛️</span>
+        <div class="city-cname">Delhi</div>
+        <div class="city-cphone">+91 70073 05925</div>
+        <div class="city-cavail">Connaught Place · Open 8AM–10PM</div>
+      </div>
+      <div class="city-contact-card">
+        <span class="city-emoji-big">🌊</span>
+        <div class="city-cname">Mumbai</div>
+        <div class="city-cphone">+91 70073 05926</div>
+        <div class="city-cavail">Bandra · Open 8AM–10PM</div>
+      </div>
+      <div class="city-contact-card">
+        <span class="city-emoji-big">💻</span>
+        <div class="city-cname">Bangalore</div>
+        <div class="city-cphone">+91 70073 05927</div>
+        <div class="city-cavail">Koramangala · Open 8AM–10PM</div>
+      </div>
+      <div class="city-contact-card">
+        <span class="city-emoji-big">🏰</span>
+        <div class="city-cname">Hyderabad</div>
+        <div class="city-cphone">+91 70073 05928</div>
+        <div class="city-cavail">Banjara Hills · Open 8AM–10PM</div>
+      </div>
+      <div class="city-contact-card">
+        <span class="city-emoji-big">🕌</span>
+        <div class="city-cname">Lucknow</div>
+        <div class="city-cphone">+91 70073 05929</div>
+        <div class="city-cavail">Hazratganj · Open 9AM–9PM</div>
+      </div>
+      <div class="city-contact-card">
+        <span class="city-emoji-big">🌉</span>
+        <div class="city-cname">Kolkata</div>
+        <div class="city-cphone">+91 70073 05930</div>
+        <div class="city-cavail">Park Street · Open 9AM–9PM</div>
+      </div>
+      <div class="city-contact-card">
+        <span class="city-emoji-big">🌴</span>
+        <div class="city-cname">Chennai</div>
+        <div class="city-cphone">+91 70073 05931</div>
+        <div class="city-cavail">T. Nagar · Open 9AM–9PM</div>
+      </div>
+      <div class="city-contact-card" style="border-style:dashed;background:var(--ivory)">
+        <span class="city-emoji-big">🗺️</span>
+        <div class="city-cname" style="color:var(--charcoal-soft)">Coming Soon</div>
+        <div class="city-cphone" style="color:var(--charcoal-soft)">Pune · Ahmedabad</div>
+        <div class="city-cavail">Expanding in 2025</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🚗 Amit <span>Prime</span> Wheels</div>
+        <p class="footer-desc">India's premium car rental platform. 500+ vehicles, 7 cities, 15,000+ happy customers.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Browse Cars</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Car Types</div>
+        <ul class="footer-links">
+          <li><a href="cars.html?category=Hatchback">Hatchback</a></li>
+          <li><a href="cars.html?category=Sedan">Sedan</a></li>
+          <li><a href="cars.html?category=SUV">SUV</a></li>
+          <li><a href="cars.html?category=Luxury">Luxury</a></li>
+          <li><a href="cars.html?fuel=Electric">Electric</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i> +91 70073 05925</div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i> ujjwal.y3573@gmail.com</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Pan India Service</div>
+        <div class="footer-contact-item"><i class="fas fa-clock"></i> 24/7 Support</div>
+      </div>
+    </div>
+    <div class="divider-gold"></div>
+    <div class="footer-bottom">
+      <span>© 2024 Amit Prime Wheels. All rights reserved.</span>
+      <div style="display:flex;align-items:center;gap:4px"><i class="fas fa-heart" style="color:var(--saffron)"></i> Made with love for India</div>
+    </div>
+  </div>
+</footer>
+<button id="back-top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let selectedSubject = 'General Inquiry';
+
+  function selectSubject(el) {
+    document.querySelectorAll('.subject-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    selectedSubject = el.dataset.subject;
+    document.getElementById('c-subject').value = selectedSubject;
+  }
+
+  function updateCharCount(el) {
+    document.getElementById('char-count').textContent = el.value.length;
+    if (el.value.length > 900) {
+      document.getElementById('char-count').style.color = 'var(--error)';
+    } else {
+      document.getElementById('char-count').style.color = 'var(--charcoal-soft)';
+    }
+    if (el.value.length > 1000) el.value = el.value.slice(0, 1000);
+  }
+
+  function submitContactForm() {
+    const name = document.getElementById('c-name').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const msg = document.getElementById('c-message').value.trim();
+    const privacy = document.getElementById('c-privacy').checked;
+
+    if (!name) { showToast('Please enter your name', 'error'); return; }
+    if (!email || !email.includes('@')) { showToast('Please enter a valid email address', 'error'); return; }
+    if (!msg || msg.length < 20) { showToast('Please write at least 20 characters in your message', 'error'); return; }
+    if (!privacy) { showToast('Please accept the privacy policy', 'error'); return; }
+
+    const btn = document.querySelector('#contact-form-section .btn-primary');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+
+    setTimeout(() => {
+      const refId = 'CQ-' + new Date().getFullYear() + '-' + Math.random().toString(36).toUpperCase().slice(2, 8);
+      document.getElementById('contact-ref-id').textContent = refId;
+      document.getElementById('contact-form-section').style.display = 'none';
+      document.getElementById('contact-success').classList.add('show');
+      showToast('Message sent! We\'ll reply within 30 minutes 📩', 'success');
+    }, 1600);
+  }
+
+  function resetContactForm() {
+    document.getElementById('contact-form-section').style.display = 'block';
+    document.getElementById('contact-success').classList.remove('show');
+    document.getElementById('c-name').value = '';
+    document.getElementById('c-email').value = '';
+    document.getElementById('c-phone').value = '';
+    document.getElementById('c-message').value = '';
+    document.getElementById('char-count').textContent = '0';
+    document.getElementById('c-privacy').checked = false;
+    document.querySelectorAll('.subject-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('.subject-pill[data-subject="General Inquiry"]').classList.add('active');
+    const btn = document.querySelector('#contact-form-section .btn-primary');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => document.querySelectorAll('.animate-up').forEach(el => el.classList.add('in-view')), 200);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Car Details — Amit Prime Wheels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .detail-tabs { display: flex; gap: 2px; border-bottom: 2px solid var(--border); margin-bottom: 24px; }
+    .detail-tab { padding: 10px 20px; background: none; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; color: var(--charcoal-soft); border-bottom: 3px solid transparent; margin-bottom: -2px; transition: var(--transition); }
+    .detail-tab.active { color: var(--saffron); border-bottom-color: var(--saffron); }
+    .tab-panel { display: none; } .tab-panel.active { display: block; }
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .feature-pill { padding: 7px 14px; background: var(--ivory); border: 1px solid var(--border); border-radius: 20px; font-size: 0.82rem; font-weight: 500; color: var(--charcoal-mid); display: flex; align-items: center; gap: 6px; }
+    .feature-pill i { color: var(--success); }
+    .review-card { padding: 20px; background: var(--ivory); border-radius: var(--radius); margin-bottom: 14px; }
+    .review-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .r-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,var(--saffron),var(--gold)); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 0.85rem; }
+    .r-stars { color: var(--gold); font-size: 0.82rem; }
+    .policies-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    .policy-item { padding: 14px; background: var(--ivory); border-radius: var(--radius-sm); display: flex; gap: 10px; align-items: flex-start; }
+    .policy-icon { color: var(--saffron); flex-shrink: 0; margin-top: 2px; }
+    .policy-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 3px; }
+    .policy-text { font-size: 0.8rem; color: var(--charcoal-soft); }
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .gallery-thumb { height: 80px; background: linear-gradient(135deg, var(--ivory-dark), var(--ivory-deeper)); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; border: 2px solid transparent; transition: var(--transition); }
+    .gallery-thumb:hover, .gallery-thumb.active { border-color: var(--saffron); background: var(--saffron-pale); }
+    @media(max-width:900px){ .car-detail-grid{grid-template-columns:1fr} .policies-grid{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">🚗 Amit <span>Prime</span> Wheels<div class="loader-bar"><div class="loader-bar-fill"></div></div></div></div>
+
+<nav class="navbar solid" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="logo-badge">🚗</div>Amit <span class="brand-accent">Prime</span> Wheels</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html">Home</a></li><li><a href="cars.html" class="active">Cars</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <i class="fas fa-moon"></i><span class="theme-label">Dark</span>
+      </button>
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="login.html?tab=register" class="btn btn-primary btn-sm">Register</a>
+      <button class="navbar-toggle" onclick="document.getElementById('mobile-nav').classList.add('open');document.body.style.overflow='hidden'"><i class="fas fa-bars"></i></button>
+    </div>
+  </div></div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <span class="mobile-nav-logo">Amit <span>Prime</span></span>
+  <button class="mobile-nav-close" onclick="document.getElementById('mobile-nav').classList.remove('open');document.body.style.overflow=''"><i class="fas fa-times"></i></button>
+  <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE BANNER -->
+<div class="page-banner" style="padding:100px 0 40px">
+  <div class="page-banner-glow"></div>
+  <div class="container page-banner-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><i class="fas fa-chevron-right"></i>
+      <a href="cars.html">Cars</a><i class="fas fa-chevron-right"></i>
+      <span id="breadcrumb-car">Car Details</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding:40px 24px 80px">
+  <div class="car-detail-grid">
+    <!-- LEFT: Gallery + Tabs -->
+    <div>
+      <div class="car-detail-gallery">
+        <div class="car-detail-main" id="detail-main-img">
+          <img id="detail-main-photo" class="car-detail-main-img" src="" alt="Car" onerror="this.style.display='none'"/>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-thumb active" onclick="selectThumb(this,0)"><img id="thumb-0" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px" onerror="this.style.display='none'"/></div>
+          <div class="gallery-thumb" onclick="selectThumb(this,1)"><img id="thumb-1" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px" onerror="this.style.display='none'"/></div>
+          <div class="gallery-thumb" onclick="selectThumb(this,2)"><img id="thumb-2" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px" onerror="this.style.display='none'"/></div>
+          <div class="gallery-thumb" onclick="selectThumb(this,3)"><img id="thumb-3" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px" onerror="this.style.display='none'"/></div>
+        </div>
+      </div>
+
+      <!-- Car Header (mobile shows above gallery) -->
+      <div style="margin-top:24px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px">
+          <div>
+            <span id="detail-cat-badge" class="badge badge-saffron">SUV</span>
+            <span id="detail-availability" style="margin-left:8px"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.9rem">
+            <span style="color:var(--gold)">★</span>
+            <span style="font-weight:700" id="detail-rating">4.9</span>
+            <span style="color:var(--charcoal-soft)" id="detail-reviews">(200 reviews)</span>
+          </div>
+        </div>
+        <h1 style="font-size:clamp(1.6rem,3vw,2.4rem);margin:8px 0 4px" id="detail-name">Car Name</h1>
+        <p style="color:var(--charcoal-soft);font-size:0.95rem" id="detail-model">Model</p>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:0.85rem;color:var(--charcoal-soft)">
+          <i class="fas fa-map-marker-alt" style="color:var(--saffron)"></i>
+          <span id="detail-city">City</span>
+          <span style="margin:0 6px;color:var(--border)">|</span>
+          <i class="fas fa-calendar-alt" style="color:var(--saffron)"></i>
+          <span id="detail-year">2023</span>
+          <span style="margin:0 6px;color:var(--border)">|</span>
+          <span style="color:var(--saffron);font-weight:600" id="detail-color">Color</span>
+        </div>
+      </div>
+
+      <!-- Specs -->
+      <div style="margin-top:24px">
+        <h3 style="margin-bottom:16px;font-size:1.2rem">Specifications</h3>
+        <div class="specs-grid">
+          <div class="spec-box"><i class="fas fa-gas-pump"></i><div><div class="spec-box-label">Fuel</div><div class="spec-box-val" id="detail-fuel">—</div></div></div>
+          <div class="spec-box"><i class="fas fa-cog"></i><div><div class="spec-box-label">Transmission</div><div class="spec-box-val" id="detail-transmission">—</div></div></div>
+          <div class="spec-box"><i class="fas fa-users"></i><div><div class="spec-box-label">Seating</div><div class="spec-box-val" id="detail-seats">—</div></div></div>
+          <div class="spec-box"><i class="fas fa-tachometer-alt"></i><div><div class="spec-box-label">Efficiency</div><div class="spec-box-val" id="detail-mileage">—</div></div></div>
+          <div class="spec-box"><i class="fas fa-car"></i><div><div class="spec-box-label">Category</div><div class="spec-box-val" id="detail-category">—</div></div></div>
+          <div class="spec-box"><i class="fas fa-paint-brush"></i><div><div class="spec-box-label">Color</div><div class="spec-box-val" id="detail-color2">—</div></div></div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div style="margin-top:32px">
+        <div class="detail-tabs">
+          <button class="detail-tab active" onclick="switchTab(this,'tab-features')">Features</button>
+          <button class="detail-tab" onclick="switchTab(this,'tab-reviews')">Reviews</button>
+          <button class="detail-tab" onclick="switchTab(this,'tab-policies')">Policies</button>
+        </div>
+        <div class="tab-panel active" id="tab-features">
+          <h4 style="margin-bottom:14px;font-size:0.95rem">Included Features</h4>
+          <div class="feature-pills" id="detail-features"></div>
+        </div>
+        <div class="tab-panel" id="tab-reviews">
+          <div id="detail-reviews-list"></div>
+        </div>
+        <div class="tab-panel" id="tab-policies">
+          <div class="policies-grid">
+            <div class="policy-item"><i class="fas fa-times-circle policy-icon" style="color:var(--error)"></i><div><div class="policy-title">Free Cancellation</div><div class="policy-text">Cancel up to 24h before pickup for a full refund.</div></div></div>
+            <div class="policy-item"><i class="fas fa-gas-pump policy-icon"></i><div><div class="policy-title">Fuel Policy</div><div class="policy-text">Full-to-full. Return with same fuel level as pickup.</div></div></div>
+            <div class="policy-item"><i class="fas fa-road policy-icon"></i><div><div class="policy-title">Mileage</div><div class="policy-text">300 km/day included. ₹10/km beyond that.</div></div></div>
+            <div class="policy-item"><i class="fas fa-shield-alt policy-icon"></i><div><div class="policy-title">Insurance</div><div class="policy-text">Comprehensive insurance included. Zero deductible option available.</div></div></div>
+            <div class="policy-item"><i class="fas fa-id-card policy-icon"></i><div><div class="policy-title">Documents Required</div><div class="policy-text">Valid DL (1+ year old) + Government ID + Age 21+</div></div></div>
+            <div class="policy-item"><i class="fas fa-users policy-icon"></i><div><div class="policy-title">Driver Policy</div><div class="policy-text">Additional driver can be added at ₹200/day extra.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Booking Card -->
+    <div>
+      <div class="booking-sidebar">
+        <div class="booking-sidebar-header">
+          <div class="booking-price" id="booking-sidebar-price">₹0</div>
+          <div class="booking-price-label">per day + 18% GST</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+            <span style="color:rgba(255,255,255,0.5);font-size:0.82rem">★ <span id="booking-sidebar-rating">4.9</span> · </span>
+            <span style="color:rgba(255,255,255,0.5);font-size:0.82rem" id="booking-sidebar-reviews">200 reviews</span>
+          </div>
+        </div>
+        <div class="booking-sidebar-body">
+          <div class="form-group">
+            <label class="form-label"><i class="fas fa-calendar" style="color:var(--saffron)"></i> Pickup Date</label>
+            <input type="date" class="form-control" id="detail-pickup"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label"><i class="fas fa-calendar-check" style="color:var(--saffron)"></i> Return Date</label>
+            <input type="date" class="form-control" id="detail-return"/>
+          </div>
+          <div id="detail-price-result"></div>
+          <a href="#" class="btn btn-primary btn-block btn-lg" id="detail-book-btn" style="margin-top:16px">
+            <i class="fas fa-calendar-check"></i> Book This Car
+          </a>
+          <div class="divider"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:0.8rem;text-align:center">
+            <div style="padding:10px;background:var(--ivory);border-radius:var(--radius-sm)"><i class="fas fa-shield-alt" style="color:var(--saffron);display:block;margin-bottom:4px"></i>Fully Insured</div>
+            <div style="padding:10px;background:var(--ivory);border-radius:var(--radius-sm)"><i class="fas fa-undo" style="color:var(--saffron);display:block;margin-bottom:4px"></i>Free Cancel</div>
+            <div style="padding:10px;background:var(--ivory);border-radius:var(--radius-sm)"><i class="fas fa-headset" style="color:var(--saffron);display:block;margin-bottom:4px"></i>24/7 Support</div>
+            <div style="padding:10px;background:var(--ivory);border-radius:var(--radius-sm)"><i class="fas fa-star" style="color:var(--saffron);display:block;margin-bottom:4px"></i>Top Rated</div>
+          </div>
+          <div class="divider"></div>
+          <div style="text-align:center;font-size:0.82rem;color:var(--charcoal-soft)">
+            <i class="fas fa-phone" style="color:var(--saffron)"></i>
+            Need help? <a href="contact.html" style="color:var(--saffron);font-weight:600">+91 70073 05925</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Similar Cars -->
+  <div style="margin-top:60px">
+    <div class="d-flex justify-between align-center" style="margin-bottom:28px">
+      <div><div class="eyebrow">More Options</div><h2 class="section-title" style="font-size:1.8rem">Similar <em>Cars</em></h2><div class="title-underline"></div></div>
+      <a href="cars.html" class="btn btn-ghost btn-sm">View All</a>
+    </div>
+    <div class="cars-grid" id="similar-cars-grid"></div>
+  </div>
+</div>
+
+<!-- Sticky Book Bar -->
+<div class="sticky-book-bar" id="sticky-bar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div id="sticky-emoji" style="width:52px;height:38px;border-radius:6px;overflow:hidden;flex-shrink:0;background:var(--ivory-dark)"><img id="sticky-car-img" src="" alt="" style="width:100%;height:100%;object-fit:cover"/></div>
+    <div><div style="font-weight:700;font-size:0.95rem" id="sticky-name">Car Name</div><div style="font-size:0.8rem;color:var(--charcoal-soft)" id="sticky-price">₹0/day</div></div>
+  </div>
+  <a href="#" class="btn btn-primary" id="sticky-book-btn"><i class="fas fa-calendar-check"></i> Book Now</a>
+</div>
+
+<footer class="footer">
+  <div class="container"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:24px 0;border-top:1px solid rgba(255,255,255,0.06)">
+    <span style="color:rgba(255,255,255,0.3);font-size:0.82rem">© 2024 Amit Prime Wheels</span>
+    <div style="display:flex;gap:16px">
+      <a href="cars.html" style="color:rgba(255,255,255,0.4);font-size:0.82rem;text-decoration:none">Browse Cars</a>
+      <a href="contact.html" style="color:rgba(255,255,255,0.4);font-size:0.82rem;text-decoration:none">Contact</a>
+    </div>
+  </div></div>
+</footer>
+<button id="back-top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+<script>
+  function switchTab(btn, panelId) {
+    document.querySelectorAll('.detail-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  function selectThumb(el, idx) {
+    document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+    const car = APW_DATA.cars.find(c=>c.id===(parseInt(new URLSearchParams(location.search).get('id'))||8));
+    if (!car) return;
+    // Use different crop/zoom params for variety
+    const variants = [
+      car.image,
+      car.image.replace('fit=crop','fit=crop&crop=center').replace('q=80','q=75&sat=-20'),
+      car.image.replace('w=800&h=500','w=800&h=500').replace('q=80','q=75&blur=1'),
+      car.image.replace('fit=crop','fit=crop&crop=bottom'),
+    ];
+    const mainPhoto = document.getElementById('detail-main-photo');
+    if(mainPhoto){ mainPhoto.style.opacity=0; setTimeout(()=>{ mainPhoto.src=variants[idx]||car.image; mainPhoto.style.opacity=1; },200); }
+  }
+
+  function loadReviews(car) {
+    const reviews = [
+      {name:'Amit K.', avatar:'A', rating:5, date:'Nov 2024', text:'Fantastic car, spotless condition. Highly recommend!'},
+      {name:'Priya M.', avatar:'P', rating:5, date:'Oct 2024', text:'Perfect for our road trip. Will book again.'},
+      {name:'Rahul S.', avatar:'R', rating:4, date:'Sep 2024', text:'Great car, smooth ride. Minor issue with AC but resolved quickly.'},
+    ];
+    document.getElementById('detail-reviews-list').innerHTML = reviews.map(r=>`
+      <div class="review-card">
+        <div class="review-meta">
+          <div class="r-avatar">${r.avatar}</div>
+          <div><div style="font-weight:600;font-size:0.88rem">${r.name}</div><div class="r-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)} <span style="color:var(--charcoal-soft)">${r.date}</span></div></div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--charcoal-mid)">"${r.text}"</p>
+      </div>`).join('');
+  }
+
+  // Sticky bar scroll logic
+  window.addEventListener('scroll', () => {
+    const stickyBar = document.getElementById('sticky-bar');
+    if(stickyBar) stickyBar.classList.toggle('show', window.scrollY > 600);
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const carId = parseInt(params.get('id')) || 8;
+    const car = APW_DATA.cars.find(c=>c.id===carId) || APW_DATA.cars[7];
+
+    initCarDetailPage();
+    loadReviews(car);
+
+    // Extra fill
+    document.getElementById('booking-sidebar-price').textContent = formatINR(car.price);
+    document.getElementById('booking-sidebar-rating').textContent = car.rating;
+    document.getElementById('booking-sidebar-reviews').textContent = car.reviews + ' reviews';
+    document.getElementById('detail-color2').textContent = car.color;
+
+    // Sticky bar
+    const stickyImg = document.getElementById('sticky-car-img');
+    if (stickyImg) stickyImg.src = car.image;
+    document.getElementById('sticky-name').textContent = car.name;
+    document.getElementById('sticky-price').textContent = formatINR(car.price)+'/day';
+    document.getElementById('sticky-book-btn').href = `booking.html?id=${car.id}`;
+
+    setTimeout(()=>document.querySelectorAll('.animate-up').forEach(el=>el.classList.add('in-view')),200);
+  });
+</script>
+</body>
+</html>

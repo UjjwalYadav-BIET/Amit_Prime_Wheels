@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Browse Cars — Amit Prime Wheels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    @media(max-width:900px){
+      .filter-sidebar{display:none;position:fixed;inset:0;z-index:500;overflow-y:auto;border-radius:0;padding:80px 24px 24px}
+      .filter-sidebar.mobile-open{display:block}
+      .filter-mobile-overlay{display:none;position:fixed;inset:0;background:rgba(28,28,30,0.5);z-index:499}
+      .filter-sidebar.mobile-open ~ .filter-mobile-overlay{display:block}
+      .filter-mobile-close{display:flex;position:absolute;top:20px;right:20px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--charcoal)}
+    }
+    .filter-mobile-close{display:none}
+    .mobile-filter-bar{display:none;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+    @media(max-width:900px){.mobile-filter-bar{display:flex}}
+    .active-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .active-filter-tag{display:flex;align-items:center;gap:6px;padding:5px 12px;background:var(--saffron-pale);color:var(--saffron);border:1px solid rgba(232,82,26,0.2);border-radius:20px;font-size:0.78rem;font-weight:600;cursor:pointer}
+    .active-filter-tag:hover{background:rgba(232,82,26,0.2)}
+  </style>
+</head>
+<body>
+<div id="page-loader">
+  <div class="loader-logo">🚗 Amit <span>Prime</span> Wheels<div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar solid" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="logo-badge">🚗</div>Amit <span class="brand-accent">Prime</span> Wheels</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html">Home</a></li><li><a href="cars.html" class="active">Cars</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <i class="fas fa-moon"></i><span class="theme-label">Dark</span>
+      </button>
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="login.html?tab=register" class="btn btn-primary btn-sm">Register</a>
+      <button class="navbar-toggle" onclick="document.getElementById('mobile-nav').classList.add('open');document.body.style.overflow='hidden'"><i class="fas fa-bars"></i></button>
+    </div>
+  </div></div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <span class="mobile-nav-logo">Amit <span>Prime</span></span>
+  <button class="mobile-nav-close" onclick="document.getElementById('mobile-nav').classList.remove('open');document.body.style.overflow=''"><i class="fas fa-times"></i></button>
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="cars.html" class="active"><i class="fas fa-car"></i> Cars</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+</div>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="page-banner-glow"></div>
+  <div class="container page-banner-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Browse Cars</span></div>
+    <h1>Our <span style="color:var(--saffron)">Fleet</span></h1>
+    <p>Choose from 16+ premium vehicles across 7 Indian cities</p>
+  </div>
+</div>
+
+<div class="container" style="padding:40px 24px 80px">
+  <!-- Quick category filter tags -->
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px">
+    <span style="font-size:0.8rem;font-weight:700;color:var(--charcoal-soft);text-transform:uppercase;letter-spacing:1px">Filter:</span>
+    <div class="filter-tag active" data-cat="all">All Vehicles</div>
+    <div class="filter-tag" data-cat="Hatchback">🚘 Hatchback</div>
+    <div class="filter-tag" data-cat="Sedan">🚗 Sedan</div>
+    <div class="filter-tag" data-cat="SUV">🚙 SUV</div>
+    <div class="filter-tag" data-cat="Luxury">🏎️ Luxury</div>
+  </div>
+
+  <div class="cars-layout" id="cars-layout">
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="filter-sidebar" id="filter-sidebar">
+        <button class="filter-mobile-close" onclick="document.getElementById('filter-sidebar').classList.remove('mobile-open')"><i class="fas fa-times"></i></button>
+        <div class="filter-header">
+          <h3><i class="fas fa-sliders-h" style="color:var(--saffron)"></i> Filters</h3>
+          <button class="filter-reset" id="filter-reset">Clear All</button>
+        </div>
+
+        <!-- Search -->
+        <div class="filter-section">
+          <div class="filter-section-title">Search</div>
+          <div class="input-group">
+            <i class="fas fa-search input-group-icon"></i>
+            <input type="text" class="form-control" id="car-search" placeholder="Car name, brand…"/>
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="filter-section">
+          <div class="filter-section-title">Category</div>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="categories" value="Hatchback"> 🚘 Hatchback <span class="filter-cat-count" data-cat="Hatchback" style="margin-left:auto;background:var(--ivory-dark);padding:1px 8px;border-radius:20px;font-size:0.72rem"></span></label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="categories" value="Sedan"> 🚗 Sedan <span class="filter-cat-count" data-cat="Sedan" style="margin-left:auto;background:var(--ivory-dark);padding:1px 8px;border-radius:20px;font-size:0.72rem"></span></label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="categories" value="SUV"> 🚙 SUV <span class="filter-cat-count" data-cat="SUV" style="margin-left:auto;background:var(--ivory-dark);padding:1px 8px;border-radius:20px;font-size:0.72rem"></span></label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="categories" value="Luxury"> 🏎️ Luxury <span class="filter-cat-count" data-cat="Luxury" style="margin-left:auto;background:var(--ivory-dark);padding:1px 8px;border-radius:20px;font-size:0.72rem"></span></label>
+        </div>
+
+        <!-- City -->
+        <div class="filter-section">
+          <div class="filter-section-title">City</div>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="cities" value="Delhi"> 🏛️ Delhi</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="cities" value="Mumbai"> 🌊 Mumbai</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="cities" value="Bangalore"> 💻 Bangalore</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="cities" value="Hyderabad"> 🏰 Hyderabad</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="cities" value="Lucknow"> 🕌 Lucknow</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="cities" value="Kolkata"> 🌉 Kolkata</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="cities" value="Chennai"> 🌴 Chennai</label>
+        </div>
+
+        <!-- Fuel -->
+        <div class="filter-section">
+          <div class="filter-section-title">Fuel Type</div>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="fuels" value="Petrol"> ⛽ Petrol</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="fuels" value="Diesel"> 🛢️ Diesel</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="fuels" value="Electric"> ⚡ Electric</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="fuels" value="CNG"> 🌿 CNG</label>
+        </div>
+
+        <!-- Transmission -->
+        <div class="filter-section">
+          <div class="filter-section-title">Transmission</div>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="transmissions" value="Automatic"> 🔄 Automatic</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" data-group="transmissions" value="Manual"> 🕹️ Manual</label>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-section">
+          <div class="filter-section-title">Max Price per Day</div>
+          <div class="price-range-wrap">
+            <input type="range" id="price-range" min="500" max="10000" value="10000" step="100"/>
+            <div class="price-range-display"><span>₹500</span><span id="price-max-val">₹10,000</span></div>
+          </div>
+        </div>
+
+        <!-- Available only -->
+        <div class="filter-section">
+          <label class="filter-option" style="font-weight:600">
+            <input type="checkbox" id="available-only"> ✅ Available Cars Only
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div>
+      <div class="mobile-filter-bar">
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('filter-sidebar').classList.add('mobile-open')">
+          <i class="fas fa-sliders-h"></i> Filters
+        </button>
+        <div id="active-filters-bar" class="active-filters"></div>
+      </div>
+
+      <div class="cars-header">
+        <div>
+          <div style="font-weight:700;font-size:1rem">Available Cars</div>
+          <div class="cars-count" id="cars-count">Loading cars…</div>
+        </div>
+        <div class="sort-row">
+          <label style="font-size:0.82rem;color:var(--charcoal-soft)">Sort by</label>
+          <select class="form-control" id="sort-select" style="width:auto;padding:8px 14px;font-size:0.85rem">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+            <option value="name-asc">Name: A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cars-grid" id="cars-grid">
+        <!-- Skeleton loaders -->
+        ${[1,2,3,4,5,6].map(()=>'<div class="skeleton skeleton-card"></div>').join('')}
+      </div>
+
+      <div class="text-center" style="margin-top:36px">
+        <button id="load-more-btn" class="btn btn-outline btn-lg" style="display:none" onclick="loadMoreCars()">
+          <i class="fas fa-plus"></i> Load More Cars
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:28px 0;border-top:1px solid rgba(255,255,255,0.06)">
+      <span style="color:rgba(255,255,255,0.3);font-size:0.82rem">© 2024 Amit Prime Wheels. All rights reserved.</span>
+      <div style="display:flex;gap:16px">
+        <a href="index.html" style="color:rgba(255,255,255,0.4);font-size:0.82rem;text-decoration:none">Home</a>
+        <a href="about.html" style="color:rgba(255,255,255,0.4);font-size:0.82rem;text-decoration:none">About</a>
+        <a href="contact.html" style="color:rgba(255,255,255,0.4);font-size:0.82rem;text-decoration:none">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<button id="back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/filter.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Remove skeleton
+    document.getElementById('cars-grid').innerHTML = '';
+    initFilters();
+    setTimeout(()=>document.querySelectorAll('.animate-up').forEach(el=>el.classList.add('in-view')),200);
+  });
+</script>
+</body>
+</html>

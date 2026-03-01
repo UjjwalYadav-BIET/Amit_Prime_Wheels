@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Amit Prime Wheels — Premium Car Rentals Across India</title>
+  <meta name="description" content="Book premium cars in Delhi, Mumbai, Bangalore, Hyderabad, Lucknow & more. Transparent pricing, instant booking."/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .how-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    .how-card { text-align: center; padding: 32px 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: var(--transition-slow); position: relative; }
+    .how-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .how-num { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg,var(--saffron),var(--gold)); color: var(--white); font-family: 'Cormorant Garamond',serif; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .how-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+    .how-connector { position: absolute; top: 36px; right: -12px; width: 24px; height: 2px; background: linear-gradient(90deg,var(--saffron),var(--gold)); z-index: 1; }
+    .how-card:last-child .how-connector { display: none; }
+    .features-grid-main { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .feature-card { padding: 28px 24px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: var(--transition-slow); }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgba(232,82,26,0.15); }
+    .feature-card h4 { margin-bottom: 8px; font-size: 1rem; }
+    .cities-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 14px; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    @media(max-width:1100px){ .how-grid{grid-template-columns:repeat(2,1fr)} .features-grid-main{grid-template-columns:repeat(2,1fr)} .cities-grid{grid-template-columns:repeat(4,1fr)} .testi-grid{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:640px){ .how-grid{grid-template-columns:1fr} .features-grid-main{grid-template-columns:1fr} .cities-grid{grid-template-columns:repeat(3,1fr)} .testi-grid{grid-template-columns:1fr} .how-connector{display:none} }
+  </style>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-logo">
+    🚗 Amit <span>Prime</span> Wheels
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar hero-nav" id="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-badge">🚗</div>
+        Amit <span class="brand-accent">Prime</span> Wheels
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="cars.html">Cars</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i><span class="theme-label">Dark</span>
+        </button>
+        <a href="login.html" class="btn btn-outline-white btn-sm"><i class="fas fa-user"></i> Login</a>
+        <a href="login.html?tab=register" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="navbar-toggle" id="nav-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <span class="mobile-nav-logo">Amit <span>Prime</span></span>
+  <button class="mobile-nav-close" onclick="document.getElementById('mobile-nav').classList.remove('open');document.body.style.overflow=''"><i class="fas fa-times"></i></button>
+  <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+  <a href="cars.html"><i class="fas fa-car"></i> Cars</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <div style="margin-top:16px;display:flex;gap:10px">
+    <a href="login.html" class="btn btn-outline btn-sm" style="flex:1">Login</a>
+    <a href="login.html?tab=register" class="btn btn-primary btn-sm" style="flex:1">Register</a>
+  </div>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-glow hero-glow-3"></div>
+  <div class="hero-diagonal">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80 L1440 0 L1440 80 Z" fill="#FAF8F3"/></svg>
+  </div>
+  <div class="container hero-content-wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">🇮🇳 Pan India Car Rentals</div>
+        <h1 class="hero-title">
+          Drive Your
+          <span class="line-accent">Journey</span>
+          <span class="line-italic">Across India</span>
+        </h1>
+        <p class="hero-subtitle">Premium, insured vehicles in 7 cities. Transparent pricing, no hidden charges. Book in 60 seconds.</p>
+        <div class="hero-actions">
+          <a href="cars.html" class="btn btn-primary btn-xl"><i class="fas fa-search"></i> Browse Cars</a>
+          <a href="about.html" class="btn btn-outline-white btn-xl"><i class="fas fa-play-circle"></i> How It Works</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item"><span class="hero-trust-num">500+</span><span class="hero-trust-label">Cars</span></div>
+          <div class="hero-trust-item"><span class="hero-trust-num">7</span><span class="hero-trust-label">Cities</span></div>
+          <div class="hero-trust-item"><span class="hero-trust-num">15K+</span><span class="hero-trust-label">Rentals</span></div>
+          <div class="hero-trust-item"><span class="hero-trust-num">4.9★</span><span class="hero-trust-label">Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-car-card">
+          <div class="hero-floating-badge">Available Now</div>
+          <span class="hero-car-emoji" id="hero-car-emoji">🚗</span>
+          <div class="hero-car-info">
+            <div class="hero-car-name" id="hero-car-name">Hyundai Creta</div>
+            <div class="hero-car-specs">
+              <span class="hero-car-spec"><i class="fas fa-gas-pump"></i> Diesel</span>
+              <span class="hero-car-spec"><i class="fas fa-cog"></i> Auto</span>
+              <span class="hero-car-spec"><i class="fas fa-users"></i> 5 Seats</span>
+              <span class="hero-car-spec" id="hero-car-cat"><i class="fas fa-car"></i> SUV</span>
+            </div>
+            <div class="hero-car-price" id="hero-car-price">₹2,699<span>/day</span></div>
+          </div>
+          <div class="hero-dots" id="hero-dots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ QUICK SEARCH ═══════════ -->
+<section class="search-section">
+  <div class="container" style="padding:0 24px;">
+    <div class="search-wrapper animate-up" style="margin-top:-40px;transform:translateY(-40px)">
+      <div class="search-title">🔍 Find your perfect car instantly</div>
+      <div class="search-grid">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-map-marker-alt" style="color:var(--saffron)"></i> City</label>
+          <select class="form-control" id="qs-city">
+            <option value="">All Cities</option>
+            <option>Delhi</option><option>Mumbai</option><option>Bangalore</option>
+            <option>Hyderabad</option><option>Lucknow</option><option>Kolkata</option><option>Chennai</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-car" style="color:var(--saffron)"></i> Category</label>
+          <select class="form-control" id="qs-cat">
+            <option value="">All Types</option>
+            <option>Hatchback</option><option>Sedan</option><option>SUV</option><option>Luxury</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-calendar" style="color:var(--saffron)"></i> Pickup Date</label>
+          <input type="date" class="form-control" id="qs-pickup"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-calendar-check" style="color:var(--saffron)"></i> Return Date</label>
+          <input type="date" class="form-control" id="qs-return"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-gas-pump" style="color:var(--saffron)"></i> Fuel Type</label>
+          <select class="form-control" id="qs-fuel">
+            <option value="">Any Fuel</option>
+            <option>Petrol</option><option>Diesel</option><option>Electric</option><option>CNG</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end">
+          <button class="btn btn-primary btn-block" onclick="quickSearch()"><i class="fas fa-search"></i> Search Cars</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FEATURED CARS ═══════════ -->
+<section class="section-pad" style="background:var(--ivory)">
+  <div class="container">
+    <div class="d-flex justify-between align-center" style="margin-bottom:40px;flex-wrap:wrap;gap:16px">
+      <div class="animate-up">
+        <div class="eyebrow">Our Fleet</div>
+        <h2 class="section-title">Featured <em>Cars</em></h2>
+        <div class="title-underline"></div>
+      </div>
+      <a href="cars.html" class="btn btn-ghost animate-up anim-delay-1"><i class="fas fa-th-large"></i> View All Cars</a>
+    </div>
+    <div class="cars-grid" id="featured-cars-grid"></div>
+    <div class="text-center" style="margin-top:36px">
+      <a href="cars.html" class="btn btn-outline btn-lg animate-up"><i class="fas fa-arrow-right"></i> Explore All 16 Cars</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CITIES ═══════════ -->
+<section class="section-pad-sm" style="background:var(--charcoal)">
+  <div class="container">
+    <div class="text-center animate-up" style="margin-bottom:36px">
+      <div class="eyebrow" style="color:var(--gold-light)">Where We Operate</div>
+      <h2 class="section-title" style="color:var(--white)">Available in <em>7 Indian Cities</em></h2>
+      <div class="title-underline centered"></div>
+    </div>
+    <div class="cities-grid animate-up anim-delay-1" id="cities-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <div class="text-center animate-up" style="margin-bottom:52px">
+      <div class="eyebrow">Simple Steps</div>
+      <h2 class="section-title">How It <em>Works</em></h2>
+      <div class="title-underline centered"></div>
+      <p class="section-subtitle centered">Book your dream car in under 2 minutes</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card animate-up">
+        <div class="how-connector"></div>
+        <div class="how-num">1</div>
+        <span class="how-icon">🔍</span>
+        <h4>Browse & Filter</h4>
+        <p style="font-size:0.88rem">Search by city, category, price, and fuel type to find your ideal car</p>
+      </div>
+      <div class="how-card animate-up anim-delay-1">
+        <div class="how-connector"></div>
+        <div class="how-num">2</div>
+        <span class="how-icon">📅</span>
+        <h4>Select Dates</h4>
+        <p style="font-size:0.88rem">Choose pickup and return dates. Price auto-calculated instantly</p>
+      </div>
+      <div class="how-card animate-up anim-delay-2">
+        <div class="how-connector"></div>
+        <div class="how-num">3</div>
+        <span class="how-icon">💳</span>
+        <h4>Secure Payment</h4>
+        <p style="font-size:0.88rem">Pay via Razorpay, Stripe, or Cash on Delivery. 100% secure</p>
+      </div>
+      <div class="how-card animate-up anim-delay-3">
+        <div class="how-num">4</div>
+        <span class="how-icon">🚗</span>
+        <h4>Drive Away</h4>
+        <p style="font-size:0.88rem">Pick up your car and hit the road across beautiful India!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHY US ═══════════ -->
+<section class="section-pad" style="background:var(--ivory)">
+  <div class="container">
+    <div class="text-center animate-up" style="margin-bottom:48px">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2 class="section-title">The <em>Prime</em> Difference</h2>
+      <div class="title-underline centered"></div>
+    </div>
+    <div class="features-grid-main">
+      <div class="feature-card animate-up">
+        <div class="feature-icon-wrap fi-saffron"><i class="fas fa-shield-alt"></i></div>
+        <h4>Fully Insured Fleet</h4>
+        <p style="font-size:0.88rem">Every vehicle in our fleet carries comprehensive insurance. Your safety is our priority.</p>
+      </div>
+      <div class="feature-card animate-up anim-delay-1">
+        <div class="feature-icon-wrap fi-gold"><i class="fas fa-tag"></i></div>
+        <h4>Transparent Pricing</h4>
+        <p style="font-size:0.88rem">What you see is what you pay. No hidden charges, no surprises at checkout.</p>
+      </div>
+      <div class="feature-card animate-up anim-delay-2">
+        <div class="feature-icon-wrap fi-saffron"><i class="fas fa-headset"></i></div>
+        <h4>24/7 Support</h4>
+        <p style="font-size:0.88rem">Round-the-clock customer support, including roadside assistance anywhere in India.</p>
+      </div>
+      <div class="feature-card animate-up">
+        <div class="feature-icon-wrap fi-gold"><i class="fas fa-car"></i></div>
+        <h4>Premium Fleet</h4>
+        <p style="font-size:0.88rem">From hatchbacks to luxury sedans — 500+ well-maintained vehicles across 7 cities.</p>
+      </div>
+      <div class="feature-card animate-up anim-delay-1">
+        <div class="feature-icon-wrap fi-saffron"><i class="fas fa-bolt"></i></div>
+        <h4>Instant Booking</h4>
+        <p style="font-size:0.88rem">Book in under 60 seconds. Instant confirmation via SMS and email every time.</p>
+      </div>
+      <div class="feature-card animate-up anim-delay-2">
+        <div class="feature-icon-wrap fi-gold"><i class="fas fa-leaf"></i></div>
+        <h4>Eco-Friendly Options</h4>
+        <p style="font-size:0.88rem">Choose from our growing fleet of EVs and CNG vehicles for a greener journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <div class="text-center animate-up" style="margin-bottom:48px">
+      <div class="eyebrow">Customer Stories</div>
+      <h2 class="section-title">What Our <em>Customers</em> Say</h2>
+      <div class="title-underline centered"></div>
+    </div>
+    <div class="testi-grid" id="testimonials-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="cta-section">
+  <div class="cta-glow-1"></div>
+  <div class="cta-glow-2"></div>
+  <div class="container text-center" style="position:relative;z-index:2">
+    <div class="animate-up">
+      <div class="eyebrow" style="color:var(--gold-light);justify-content:center">Start Your Journey</div>
+      <h2 style="color:var(--white);font-size:clamp(2rem,4vw,3.2rem);margin-bottom:16px">Ready to Hit the <em style="color:var(--saffron)">Road?</em></h2>
+      <p style="color:rgba(255,255,255,0.6);max-width:480px;margin:0 auto 40px">Join 15,000+ happy customers who trust Amit Prime Wheels for their journey across India.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="cars.html" class="btn btn-primary btn-xl"><i class="fas fa-car"></i> Browse Cars Now</a>
+        <a href="contact.html" class="btn btn-outline-white btn-xl"><i class="fas fa-phone"></i> Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🚗 Amit <span>Prime</span> Wheels</div>
+        <p class="footer-desc">India's premium car rental platform. Serving 7 cities with 500+ well-maintained vehicles. Drive your story with us.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="cars.html"><i class="fas fa-car"></i> Browse Cars</a></li>
+          <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+          <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+          <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Car Types</div>
+        <ul class="footer-links">
+          <li><a href="cars.html?category=Hatchback">🚘 Hatchback</a></li>
+          <li><a href="cars.html?category=Sedan">🚗 Sedan</a></li>
+          <li><a href="cars.html?category=SUV">🚙 SUV</a></li>
+          <li><a href="cars.html?category=Luxury">🏎️ Luxury</a></li>
+          <li><a href="cars.html?fuel=Electric">⚡ Electric</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 70073 05925</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>ujjwal.y3573@gmail.com</span></div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Pan India Service</span></div>
+        <div class="footer-contact-item"><i class="fas fa-clock"></i><span>24/7 Support Available</span></div>
+      </div>
+    </div>
+    <div class="divider-gold"></div>
+    <div class="footer-bottom">
+      <span>© 2024 Amit Prime Wheels. All rights reserved.</span>
+      <div class="footer-made"><i class="fas fa-heart"></i> Made for India</div>
+      <div><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Sitemap</a></div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+<script>
+  // Featured Cars
+  document.getElementById('featured-cars-grid').innerHTML =
+    APW_DATA.cars.slice(0,6).map(renderCarCard).join('');
+
+  // Cities
+  document.getElementById('cities-grid').innerHTML = APW_DATA.cities.map(c => `
+    <a href="cars.html?city=${c.name}" class="city-card animate-up">
+      <span class="city-emoji">${c.emoji}</span>
+      <div class="city-name" style="color:var(--white)">${c.name}</div>
+      <div class="city-count" style="color:rgba(255,255,255,0.45)">${c.tagline}</div>
+    </a>`).join('');
+
+  // Testimonials
+  document.getElementById('testimonials-grid').innerHTML =
+    APW_DATA.testimonials.slice(0,3).map(t => `
+    <div class="testimonial-card animate-up">
+      <div class="testimonial-stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+      <p class="testimonial-text">"${t.text}"</p>
+      <div class="testimonial-author">
+        <div class="t-avatar">${t.avatar}</div>
+        <div><div class="t-name">${t.name}</div><div class="t-city"><i class="fas fa-map-marker-alt" style="color:var(--saffron);font-size:0.7rem"></i> ${t.city}</div></div>
+      </div>
+    </div>`).join('');
+
+  // Hero carousel
+  const heroDotsEl = document.getElementById('hero-dots');
+  if (heroDotsEl) {
+    heroDotsEl.innerHTML = heroCars.map((_,i) =>
+      `<div class="hero-dot ${i===0?'active':''}" onclick="heroCarIdx=${i};renderHeroCar(${i})"></div>`
+    ).join('');
+  }
+  initHeroCarousel();
+
+  // Quick search dates
+  const t = getTodayStr(), t2 = getTomorrowStr();
+  document.getElementById('qs-pickup').min = t;
+  document.getElementById('qs-pickup').value = t2;
+  document.getElementById('qs-return').min = t2;
+  document.getElementById('qs-pickup').addEventListener('change', function(){
+    document.getElementById('qs-return').min = this.value;
+  });
+
+  function quickSearch(){
+    const p = new URLSearchParams();
+    const city = document.getElementById('qs-city').value;
+    const cat = document.getElementById('qs-cat').value;
+    const fuel = document.getElementById('qs-fuel').value;
+    if(city) p.set('city', city);
+    if(cat) p.set('category', cat);
+    if(fuel) p.set('fuel', fuel);
+    window.location.href = 'cars.html?' + p.toString();
+  }
+
+  setTimeout(() => {
+    document.querySelectorAll('.animate-up').forEach(el => el.classList.add('in-view'));
+  }, 300);
+</script>
+</body>
+</html>

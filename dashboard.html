@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Dashboard — Amit Prime Wheels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body { background: var(--ivory); }
+    .dash-layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .dash-sidebar {
+      background: var(--charcoal); padding-top: 0;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      display: flex; flex-direction: column;
+    }
+    .dash-sidebar-top {
+      background: linear-gradient(160deg, #2A2420 0%, var(--charcoal) 100%);
+      padding: 28px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .sidebar-logo-row { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .sidebar-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    .sidebar-logo-text span { color: var(--saffron); }
+    .sidebar-user { display: flex; align-items: center; gap: 12px; padding: 14px; background: rgba(255,255,255,0.06); border-radius: var(--radius); }
+    .sidebar-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--saffron), var(--gold)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--white); font-size: 1rem; font-family: 'Cormorant Garamond', serif; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.1); }
+    .sidebar-user-name { color: var(--white); font-weight: 600; font-size: 0.9rem; }
+    .sidebar-user-role { color: rgba(255,255,255,0.4); font-size: 0.72rem; margin-top: 2px; }
+    .dash-nav-wrap { padding: 12px 0; flex: 1; }
+    .dash-nav-section { padding: 0 12px; }
+    .dash-nav-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: rgba(255,255,255,0.25); padding: 14px 12px 6px; }
+    .dash-nav-link {
+      display: flex; align-items: center; gap: 11px; padding: 11px 14px;
+      border-radius: var(--radius-sm); color: rgba(255,255,255,0.55);
+      font-size: 0.87rem; font-weight: 500; cursor: pointer;
+      transition: var(--transition); margin-bottom: 2px;
+      border-left: 3px solid transparent; text-decoration: none; background: none; border-top: none; border-right: none; border-bottom: none; width: 100%; text-align: left; font-family: 'DM Sans', sans-serif;
+    }
+    .dash-nav-link i { width: 16px; text-align: center; }
+    .dash-nav-link:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); }
+    .dash-nav-link.active { color: var(--white); background: rgba(232,82,26,0.18); border-left-color: var(--saffron); }
+    .dash-nav-link.danger { color: rgba(255,100,100,0.6); }
+    .dash-nav-link.danger:hover { color: #ff6b6b; background: rgba(255,100,100,0.08); }
+    .dash-main-wrap { padding: 40px 36px 60px; padding-top: 56px; overflow-x: auto; }
+    .dash-page { display: none; animation: fadePageIn 0.3s ease; }
+    .dash-page.active { display: block; }
+    @keyframes fadePageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 28px; }
+    .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; position: relative; overflow: hidden; transition: var(--transition); }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .stat-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .sc-orange::after { background: linear-gradient(90deg, var(--saffron), var(--gold)); }
+    .sc-green::after { background: linear-gradient(90deg, #2E7D32, #66BB6A); }
+    .sc-blue::after { background: linear-gradient(90deg, #1565C0, #42A5F5); }
+    .sc-purple::after { background: linear-gradient(90deg, #6A1B9A, #AB47BC); }
+    .stat-icon-big { font-size: 1.5rem; margin-bottom: 10px; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--charcoal); }
+    .stat-lbl { font-size: 0.78rem; color: var(--charcoal-soft); margin-top: 3px; }
+    .stat-sub { font-size: 0.72rem; margin-top: 6px; }
+    /* Table */
+    .tbl-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--white); }
+    thead { background: var(--charcoal); }
+    thead th { padding: 13px 16px; text-align: left; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: rgba(255,255,255,0.6); white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--ivory); }
+    tbody td { padding: 14px 16px; font-size: 0.87rem; color: var(--charcoal-mid); vertical-align: middle; }
+    .td-car-cell { display: flex; align-items: center; gap: 10px; }
+    .td-emoji { font-size: 1.4rem; }
+    .td-car-name { font-weight: 600; color: var(--charcoal); font-size: 0.88rem; }
+    .td-car-sub { font-size: 0.74rem; color: var(--charcoal-soft); }
+    .td-actions { display: flex; gap: 6px; }
+    /* Booking mobile cards */
+    .bk-mobile-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; }
+    .bk-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .bk-card-emoji { font-size: 2rem; }
+    .bk-card-name { font-weight: 700; color: var(--charcoal); }
+    .bk-card-meta { font-size: 0.78rem; color: var(--charcoal-soft); margin-top: 2px; }
+    .bk-card-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; font-size: 0.82rem; }
+    .bk-detail-item .lbl { color: var(--charcoal-soft); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; }
+    .bk-detail-item .val { font-weight: 600; color: var(--charcoal); margin-top: 2px; }
+    /* Profile */
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .profile-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 28px; }
+    .p-avatar-section { text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .p-avatar { width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--saffron), var(--gold)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--white); font-size: 1.6rem; font-family: 'Cormorant Garamond', serif; margin: 0 auto 12px; border: 3px solid rgba(232,82,26,0.2); }
+    .photo-uploader { border: 2px dashed var(--border); border-radius: var(--radius-sm); padding: 16px; text-align: center; cursor: pointer; transition: var(--transition); margin-top: 12px; }
+    .photo-uploader:hover { border-color: var(--saffron); background: var(--saffron-pale); }
+    /* Active booking banner */
+    .active-banner { background: linear-gradient(135deg, var(--charcoal) 0%, #2A2420 100%); border-radius: var(--radius-xl); padding: 24px 28px; margin-bottom: 24px; position: relative; overflow: hidden; }
+    .active-banner::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(232,82,26,0.2) 0%, transparent 70%); }
+    /* Filter tabs */
+    .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+    .ftab { padding: 7px 16px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--white); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: var(--transition); color: var(--charcoal-soft); font-family: 'DM Sans', sans-serif; }
+    .ftab:hover { border-color: var(--saffron); color: var(--saffron); }
+    .ftab.active { background: var(--saffron); border-color: var(--saffron); color: var(--white); }
+    /* Notification preference */
+    .notif-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .notif-row:last-child { border-bottom: none; }
+    .toggle-switch { position: relative; width: 40px; height: 22px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 22px; cursor: pointer; transition: var(--transition); }
+    .toggle-slider::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; bottom: 3px; background: var(--white); border-radius: 50%; transition: var(--transition); }
+    .toggle-switch input:checked + .toggle-slider { background: var(--saffron); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); }
+    /* Mobile bottom nav */
+    .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--border); z-index: 500; padding: 8px 0; }
+    .mbn-inner { display: flex; justify-content: space-around; }
+    .mbn-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.68rem; color: var(--charcoal-soft); cursor: pointer; padding: 6px 12px; border-radius: var(--radius-sm); transition: var(--transition); border: none; background: none; font-family: 'DM Sans', sans-serif; }
+    .mbn-btn i { font-size: 1.05rem; }
+    .mbn-btn.active, .mbn-btn:hover { color: var(--saffron); }
+    /* Responsive */
+    @media(max-width:960px) { .dash-layout { grid-template-columns: 1fr; } .dash-sidebar { display: none; } .mobile-bottom-nav { display: block; } .dash-main-wrap { padding: 80px 20px 100px; } .stats-row { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:600px) { .stats-row { grid-template-columns: 1fr 1fr; } .profile-grid { grid-template-columns: 1fr; } .booking-table-desktop { display: none; } .booking-cards-mobile { display: flex !important; } }
+    .booking-table-desktop { display: block; }
+    .booking-cards-mobile { display: none; flex-direction: column; gap: 14px; }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">🚗 Amit <span>Prime</span> Wheels<div class="loader-bar"><div class="loader-bar-fill"></div></div></div></div>
+
+<div class="dash-layout">
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="dash-sidebar">
+    <div class="dash-sidebar-top">
+      <div class="sidebar-logo-row">
+        <div class="logo-badge" style="width:30px;height:30px;font-size:0.8rem">🚗</div>
+        <div class="sidebar-logo-text">Amit <span>Prime</span> Wheels</div>
+      </div>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">R</div>
+        <div>
+          <div class="sidebar-user-name">Rahul Sharma</div>
+          <div class="sidebar-user-role">⭐ Premium Member</div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-nav-wrap">
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Dashboard</div>
+        <button class="dash-nav-link active" onclick="switchPage('overview',this)"><i class="fas fa-th-large"></i> Overview</button>
+        <button class="dash-nav-link" onclick="switchPage('bookings',this)"><i class="fas fa-calendar-check"></i> My Bookings <span style="margin-left:auto;background:var(--saffron);color:white;border-radius:10px;padding:1px 7px;font-size:0.68rem">5</span></button>
+        <button class="dash-nav-link" onclick="switchPage('profile',this)"><i class="fas fa-user"></i> My Profile</button>
+        <div class="dash-nav-label">Quick Links</div>
+        <a href="cars.html" class="dash-nav-link"><i class="fas fa-car"></i> Browse Cars</a>
+        <a href="booking.html" class="dash-nav-link"><i class="fas fa-plus-circle"></i> New Booking</a>
+        <a href="contact.html" class="dash-nav-link"><i class="fas fa-headset"></i> Support</a>
+        <div class="dash-nav-label">Account</div>
+        <a href="index.html" class="dash-nav-link danger"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+      </div>
+    </div>
+    <div style="padding:16px 20px;border-top:1px solid rgba(255,255,255,0.07)">
+      <button onclick="toggleTheme()" class="theme-toggle-btn" style="width:100%;justify-content:center;background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);color:rgba(255,255,255,0.6)">
+        <i class="fas fa-moon"></i><span class="theme-label">Dark Mode</span>
+      </button>
+      <div style="background:rgba(232,82,26,0.12);border:1px solid rgba(232,82,26,0.2);border-radius:var(--radius);padding:14px;text-align:center;margin-top:12px">
+        <div style="font-size:1.2rem;margin-bottom:6px">📞</div>
+        <div style="color:var(--white);font-size:0.78rem;font-weight:600;margin-bottom:3px">24/7 Support</div>
+        <div style="color:var(--saffron);font-size:0.82rem;font-weight:700">+91 70073 05925</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="dash-main-wrap">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="dash-page active" id="page-overview">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:28px">
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:4px">Good Morning, <em style="color:var(--saffron)">Rahul!</em> 👋</h2>
+          <p style="color:var(--charcoal-soft);font-size:0.88rem">Here's your rental activity summary</p>
+        </div>
+        <a href="cars.html" class="btn btn-primary"><i class="fas fa-plus"></i> New Booking</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card sc-orange">
+          <div class="stat-icon-big">📅</div>
+          <div class="stat-num">5</div>
+          <div class="stat-lbl">Total Bookings</div>
+          <div class="stat-sub" style="color:var(--success)"><i class="fas fa-arrow-up"></i> 2 new this year</div>
+        </div>
+        <div class="stat-card sc-green">
+          <div class="stat-icon-big">✅</div>
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Completed</div>
+          <div class="stat-sub" style="color:var(--charcoal-soft)"><i class="fas fa-star" style="color:var(--gold)"></i> Avg 4.8 rating</div>
+        </div>
+        <div class="stat-card sc-blue">
+          <div class="stat-icon-big">🚗</div>
+          <div class="stat-num">1</div>
+          <div class="stat-lbl">Active Booking</div>
+          <div class="stat-sub" style="color:var(--saffron)"><i class="fas fa-clock"></i> Pickup Dec 20</div>
+        </div>
+        <div class="stat-card sc-purple">
+          <div class="stat-icon-big">💰</div>
+          <div class="stat-num">₹62K</div>
+          <div class="stat-lbl">Total Spent</div>
+          <div class="stat-sub" style="color:var(--success)"><i class="fas fa-arrow-up"></i> +₹21K this yr</div>
+        </div>
+      </div>
+
+      <!-- Active Booking Banner -->
+      <div class="active-banner">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;position:relative;z-index:1">
+          <div style="display:flex;align-items:center;gap:16px">
+            <span style="font-size:2.8rem">🚙</span>
+            <div>
+              <div style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);font-weight:700;margin-bottom:4px">Active · APW-2024-003</div>
+              <div style="color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700">Mahindra Thar · Delhi</div>
+              <div style="color:rgba(255,255,255,0.5);font-size:0.8rem;margin-top:4px">
+                <i class="fas fa-calendar" style="color:var(--saffron)"></i> Dec 20 — Dec 24, 2024 &nbsp;·&nbsp;
+                <i class="fas fa-moon" style="color:var(--saffron)"></i> 4 days &nbsp;·&nbsp;
+                <span style="color:var(--gold-light);font-weight:700">₹15,101</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-outline-white btn-sm" onclick="showToast('Modification request sent to support!','success')"><i class="fas fa-edit"></i> Modify</button>
+            <button class="btn btn-danger btn-sm" onclick="confirmCancel('APW-2024-003','Mahindra Thar')"><i class="fas fa-times"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Bookings Table -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h3 style="font-size:1.1rem;font-weight:700">Recent Bookings</h3>
+        <button class="btn btn-ghost btn-sm" onclick="switchPage('bookings',null)">View All <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="tbl-wrap">
+        <table id="recent-table">
+          <thead><tr><th>Car</th><th>Pickup</th><th>Return</th><th>Amount</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="recent-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Quick Actions -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px">
+        <a href="cars.html" style="display:flex;align-items:center;gap:12px;padding:18px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);text-decoration:none;transition:var(--transition)" onmouseover="this.style.borderColor='var(--saffron)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span style="font-size:1.6rem">🚗</span>
+          <div><div style="font-weight:700;font-size:0.9rem;color:var(--charcoal)">Browse Cars</div><div style="font-size:0.75rem;color:var(--charcoal-soft)">Find your next ride</div></div>
+        </a>
+        <a href="contact.html" style="display:flex;align-items:center;gap:12px;padding:18px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);text-decoration:none;transition:var(--transition)" onmouseover="this.style.borderColor='var(--saffron)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span style="font-size:1.6rem">🎧</span>
+          <div><div style="font-weight:700;font-size:0.9rem;color:var(--charcoal)">Get Support</div><div style="font-size:0.75rem;color:var(--charcoal-soft)">24/7 help available</div></div>
+        </a>
+        <button onclick="switchPage('profile',null)" style="display:flex;align-items:center;gap:12px;padding:18px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;transition:var(--transition);text-align:left;width:100%" onmouseover="this.style.borderColor='var(--saffron)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span style="font-size:1.6rem">👤</span>
+          <div><div style="font-weight:700;font-size:0.9rem;color:var(--charcoal)">Edit Profile</div><div style="font-size:0.75rem;color:var(--charcoal-soft)">Update your info</div></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── BOOKINGS ── -->
+    <div class="dash-page" id="page-bookings">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:24px">
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:4px">My <em style="color:var(--saffron)">Bookings</em></h2>
+          <p style="color:var(--charcoal-soft);font-size:0.88rem">Your complete rental history</p>
+        </div>
+        <a href="cars.html" class="btn btn-primary"><i class="fas fa-plus"></i> New Booking</a>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs" id="booking-filters">
+        <button class="ftab active" data-filter="all" onclick="filterBookingTable('all',this)">All (5)</button>
+        <button class="ftab" data-filter="active" onclick="filterBookingTable('active',this)">🟢 Active (1)</button>
+        <button class="ftab" data-filter="completed" onclick="filterBookingTable('completed',this)">✅ Completed (3)</button>
+        <button class="ftab" data-filter="pending" onclick="filterBookingTable('pending',this)">⏳ Pending (1)</button>
+        <button class="ftab" data-filter="cancelled" onclick="filterBookingTable('cancelled',this)">❌ Cancelled (1)</button>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="tbl-wrap booking-table-desktop">
+        <table>
+          <thead><tr><th>Booking ID</th><th>Car</th><th>Pickup</th><th>Return</th><th>Days</th><th>Amount</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="bookings-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div class="booking-cards-mobile" id="bookings-cards-mobile"></div>
+    </div>
+
+    <!-- ── PROFILE ── -->
+    <div class="dash-page" id="page-profile">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:28px">
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:4px">My <em style="color:var(--saffron)">Profile</em></h2>
+          <p style="color:var(--charcoal-soft);font-size:0.88rem">Manage your personal information</p>
+        </div>
+        <button class="btn btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+
+      <div class="profile-grid">
+        <!-- Left: Personal Info -->
+        <div>
+          <div class="profile-card">
+            <div class="p-avatar-section">
+              <div class="p-avatar" id="p-avatar-display">R</div>
+              <h3 style="font-size:1.2rem;margin-bottom:4px" id="p-display-name">Rahul Sharma</h3>
+              <p style="font-size:0.82rem" id="p-display-email">rahul.sharma@gmail.com</p>
+              <div class="photo-uploader" onclick="showToast('Photo upload feature coming soon!','info')">
+                <i class="fas fa-camera" style="color:var(--saffron);font-size:1.1rem;display:block;margin-bottom:5px"></i>
+                <span style="font-size:0.78rem;color:var(--charcoal-soft)">Click to update photo</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="form-group"><label class="form-label">First Name</label><input class="form-control" id="pf-fname" value="Rahul"/></div>
+              <div class="form-group"><label class="form-label">Last Name</label><input class="form-control" id="pf-lname" value="Sharma"/></div>
+            </div>
+            <div class="form-group"><label class="form-label">Email Address</label><div class="input-group"><i class="fas fa-envelope input-group-icon"></i><input class="form-control" id="pf-email" type="email" value="rahul.sharma@gmail.com"/></div></div>
+            <div class="form-group"><label class="form-label">Phone Number</label><div class="input-group"><i class="fas fa-phone input-group-icon"></i><input class="form-control" id="pf-phone" value="+91 98765 43210"/></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="form-group">
+                <label class="form-label">City</label>
+                <select class="form-control" id="pf-city">
+                  <option selected>Delhi</option><option>Mumbai</option><option>Bangalore</option>
+                  <option>Hyderabad</option><option>Lucknow</option><option>Kolkata</option><option>Chennai</option>
+                </select>
+              </div>
+              <div class="form-group"><label class="form-label">Date of Birth</label><input class="form-control" type="date" id="pf-dob" value="1993-05-14"/></div>
+            </div>
+            <div class="form-group"><label class="form-label"><i class="fas fa-id-card" style="color:var(--saffron)"></i> Driving License No.</label><input class="form-control" id="pf-dl" value="DL-2014-0031234"/></div>
+          </div>
+        </div>
+
+        <!-- Right: Stats + Password + Notifications -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- Account stats -->
+          <div style="background:var(--charcoal);border-radius:var(--radius-xl);padding:24px">
+            <h4 style="color:var(--white);font-size:1rem;margin-bottom:16px"><i class="fas fa-chart-bar" style="color:var(--saffron)"></i> Account Statistics</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="background:rgba(255,255,255,0.06);border-radius:var(--radius-sm);padding:14px;text-align:center">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--white)">5</div>
+                <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px">Bookings</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.06);border-radius:var(--radius-sm);padding:14px;text-align:center">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--gold-light)">₹62K</div>
+                <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px">Total Spent</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.06);border-radius:var(--radius-sm);padding:14px;text-align:center">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--saffron)">4.8★</div>
+                <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px">Avg Rating</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.06);border-radius:var(--radius-sm);padding:14px;text-align:center">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--white)">Jun '24</div>
+                <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px">Member Since</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Change Password -->
+          <div class="profile-card">
+            <h4 style="font-size:0.95rem;margin-bottom:18px"><i class="fas fa-lock" style="color:var(--saffron)"></i> Change Password</h4>
+            <div class="form-group"><label class="form-label">Current Password</label><input class="form-control" type="password" placeholder="Enter current password"/></div>
+            <div class="form-group"><label class="form-label">New Password</label><input class="form-control" type="password" id="new-pwd" placeholder="Min 8 characters"/></div>
+            <div class="form-group"><label class="form-label">Confirm New Password</label><input class="form-control" type="password" id="confirm-pwd" placeholder="Re-enter new password"/></div>
+            <button class="btn btn-outline btn-sm" onclick="changePassword()"><i class="fas fa-key"></i> Update Password</button>
+          </div>
+
+          <!-- Notifications -->
+          <div class="profile-card">
+            <h4 style="font-size:0.95rem;margin-bottom:16px"><i class="fas fa-bell" style="color:var(--saffron)"></i> Notification Preferences</h4>
+            <div class="notif-row"><span>📧 Email booking confirmations</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="notif-row"><span>📱 SMS pickup reminders</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="notif-row"><span>🎁 Promotional offers</span><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+            <div class="notif-row"><span>🚗 New cars in my city</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div style="background:rgba(198,40,40,0.04);border:1px solid rgba(198,40,40,0.15);border-radius:var(--radius-lg);padding:20px">
+            <h4 style="color:var(--error);font-size:0.92rem;margin-bottom:8px"><i class="fas fa-exclamation-triangle"></i> Danger Zone</h4>
+            <p style="font-size:0.8rem;color:var(--charcoal-soft);margin-bottom:14px">Deleting your account is permanent and cannot be undone.</p>
+            <button class="btn btn-danger btn-sm" onclick="showToast('Please contact support at ujjwal.y3573@gmail.com to delete your account.','info')"><i class="fas fa-trash"></i> Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-bottom-nav">
+  <div class="mbn-inner">
+    <button class="mbn-btn active" id="mbn-overview" onclick="switchPage('overview',null);setMBN('mbn-overview')"><i class="fas fa-th-large"></i>Overview</button>
+    <button class="mbn-btn" id="mbn-bookings" onclick="switchPage('bookings',null);setMBN('mbn-bookings')"><i class="fas fa-calendar-check"></i>Bookings</button>
+    <button class="mbn-btn" id="mbn-cars" onclick="window.location.href='cars.html'"><i class="fas fa-car"></i>Cars</button>
+    <button class="mbn-btn" id="mbn-profile" onclick="switchPage('profile',null);setMBN('mbn-profile')"><i class="fas fa-user"></i>Profile</button>
+  </div>
+</nav>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // ── Booking data ──
+  let allBookings = APW_DATA.bookings;
+  let currentFilter = 'all';
+
+  const STATUS_BADGE = {
+    active:    '<span class="badge badge-saffron">🟢 Active</span>',
+    completed: '<span class="badge badge-success">✅ Completed</span>',
+    cancelled: '<span class="badge badge-error">❌ Cancelled</span>',
+    pending:   '<span class="badge badge-warning">⏳ Pending</span>',
+  };
+
+  function getBookingsToShow() {
+    return currentFilter === 'all' ? allBookings : allBookings.filter(b => b.status === currentFilter);
+  }
+
+  function renderBookingRow(b) {
+    const canCancel = b.status === 'active' || b.status === 'pending';
+    const carData = APW_DATA.cars.find(c => c.name === b.carName);
+    const carThumb = carData ? `<img src="${carData.image}" alt="${b.carName}" style="width:42px;height:30px;object-fit:cover;border-radius:5px;flex-shrink:0" onerror="this.style.display='none'"/>` : `<span style="font-size:1.4rem">🚗</span>`;
+    return `<tr>
+      <td><span style="font-family:'Courier New',monospace;font-size:0.78rem;color:var(--saffron);font-weight:700">${b.id}</span></td>
+      <td><div class="td-car-cell">${carThumb}<div><div class="td-car-name">${b.carName}</div><div class="td-car-sub">${b.carCategory} · ${b.carCity}</div></div></div></td>
+      <td>${formatDate(b.pickupDate)}</td>
+      <td>${formatDate(b.returnDate)}</td>
+      <td><strong>${b.totalDays}d</strong></td>
+      <td><strong style="color:var(--saffron)">${formatINR(b.totalAmount)}</strong></td>
+      <td><span style="font-size:0.75rem;background:var(--ivory);padding:3px 8px;border-radius:4px;border:1px solid var(--border)">${b.paymentMethod}</span></td>
+      <td>${STATUS_BADGE[b.status] || ''}</td>
+      <td><div class="td-actions">
+        ${canCancel ? `<button class="btn btn-danger btn-sm" onclick="confirmCancel('${b.id}','${b.carName}')"><i class="fas fa-times"></i></button>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="showToast('Invoice downloaded for ${b.id}','success')"><i class="fas fa-download"></i></button>
+      </div></td>
+    </tr>`;
+  }
+
+  function renderMobileCard(b) {
+    const canCancel = b.status === 'active' || b.status === 'pending';
+    const carData = APW_DATA.cars.find(c => c.name === b.carName);
+    const cardImg = carData ? `<img src="${carData.image}" alt="${b.carName}" style="width:60px;height:44px;object-fit:cover;border-radius:8px;flex-shrink:0" onerror="this.outerHTML='<span style=font-size:2rem>🚗</span>'"/>` : `<span class="bk-card-emoji">🚗</span>`;
+    return `<div class="bk-mobile-card">
+      <div class="bk-card-top">
+        ${cardImg}
+        <div style="flex:1">
+          <div class="bk-card-name">${b.carName}</div>
+          <div class="bk-card-meta">${b.carCategory} · ${b.carCity}</div>
+          <div style="margin-top:4px">${STATUS_BADGE[b.status] || ''}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;color:var(--saffron);font-family:'Cormorant Garamond',serif;font-size:1.1rem">${formatINR(b.totalAmount)}</div>
+          <div style="font-size:0.72rem;color:var(--charcoal-soft)">${b.totalDays} days</div>
+        </div>
+      </div>
+      <div class="bk-card-details">
+        <div class="bk-detail-item"><div class="lbl">Pickup</div><div class="val">${formatDate(b.pickupDate)}</div></div>
+        <div class="bk-detail-item"><div class="lbl">Return</div><div class="val">${formatDate(b.returnDate)}</div></div>
+        <div class="bk-detail-item"><div class="lbl">Booking ID</div><div class="val" style="font-family:'Courier New';color:var(--saffron);font-size:0.78rem">${b.id}</div></div>
+        <div class="bk-detail-item"><div class="lbl">Payment</div><div class="val">${b.paymentMethod}</div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${canCancel ? `<button class="btn btn-danger btn-sm" onclick="confirmCancel('${b.id}','${b.carName}')"><i class="fas fa-times"></i> Cancel</button>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="showToast('Invoice downloaded!','success')"><i class="fas fa-download"></i> Invoice</button>
+        <a href="cars.html" class="btn btn-ghost btn-sm"><i class="fas fa-redo"></i> Book Again</a>
+      </div>
+    </div>`;
+  }
+
+  function renderAllBookingViews() {
+    const data = getBookingsToShow();
+    // Desktop table
+    const tbody = document.getElementById('bookings-tbody');
+    if (tbody) tbody.innerHTML = data.length ? data.map(renderBookingRow).join('') : '<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--charcoal-soft)">No bookings found for this filter</td></tr>';
+    // Mobile cards
+    const cards = document.getElementById('bookings-cards-mobile');
+    if (cards) cards.innerHTML = data.length ? data.map(renderMobileCard).join('') : '<div style="text-align:center;padding:40px;color:var(--charcoal-soft)">No bookings found</div>';
+  }
+
+  function filterBookingTable(status, btn) {
+    currentFilter = status;
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderAllBookingViews();
+  }
+
+  function confirmCancel(bookingId, carName) {
+    if (!confirm(`Cancel booking ${bookingId} for ${carName}?\n\nFree cancellation if >24h before pickup.`)) return;
+    const bk = allBookings.find(b => b.id === bookingId);
+    if (bk) bk.status = 'cancelled';
+    renderAllBookingViews();
+    renderRecentTable();
+    // Update active banner
+    if (bookingId === 'APW-2024-003') {
+      document.querySelector('.active-banner').style.display = 'none';
+    }
+    showToast(`Booking ${bookingId} cancelled. Refund in 3–5 business days.`, 'success');
+  }
+
+  function renderRecentTable() {
+    const recent = allBookings.slice(0, 4);
+    const tbody = document.getElementById('recent-tbody');
+    if (tbody) tbody.innerHTML = recent.map(renderBookingRow).join('');
+  }
+
+  function switchPage(page, clickedEl) {
+    document.querySelectorAll('.dash-page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.dash-nav-link').forEach(l => l.classList.remove('active'));
+    if (clickedEl) clickedEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (page === 'bookings') renderAllBookingViews();
+  }
+
+  function setMBN(id) {
+    document.querySelectorAll('.mbn-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id)?.classList.add('active');
+  }
+
+  function saveProfile() {
+    const fname = document.getElementById('pf-fname')?.value || '';
+    const lname = document.getElementById('pf-lname')?.value || '';
+    const fullName = `${fname} ${lname}`.trim();
+    document.getElementById('p-display-name').textContent = fullName;
+    document.getElementById('p-display-email').textContent = document.getElementById('pf-email')?.value || '';
+    document.getElementById('p-avatar-display').textContent = fname[0] || 'U';
+    document.querySelector('.sidebar-user-name').textContent = fullName;
+    showToast('Profile updated successfully!', 'success');
+  }
+
+  function changePassword() {
+    const np = document.getElementById('new-pwd')?.value;
+    const cp = document.getElementById('confirm-pwd')?.value;
+    if (!np || !cp) { showToast('Please fill in all password fields', 'error'); return; }
+    if (np !== cp) { showToast('New passwords do not match', 'error'); return; }
+    if (np.length < 8) { showToast('Password must be at least 8 characters', 'error'); return; }
+    document.getElementById('new-pwd').value = '';
+    document.getElementById('confirm-pwd').value = '';
+    showToast('Password changed successfully!', 'success');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderRecentTable();
+    renderAllBookingViews();
+    setTimeout(() => document.querySelectorAll('.stat-card').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; setTimeout(() => { el.style.transition = 'all 0.5s ease'; el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, 100); }), 100);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Login / Register — Amit Prime Wheels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body { background: var(--ivory); min-height: 100vh; display: flex; align-items: stretch; }
+    .auth-wrapper { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; width: 100%; }
+    .auth-left {
+      background: linear-gradient(150deg, #1C1C1E 0%, #2A2420 50%, #1C1C1E 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px; position: relative; overflow: hidden;
+    }
+    .auth-left-glow-1 { position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(232,82,26,0.15) 0%,transparent 70%);top:-100px;right:-100px; }
+    .auth-left-glow-2 { position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(200,146,42,0.1) 0%,transparent 70%);bottom:-100px;left:-80px; }
+    .auth-left-pattern { position:absolute;inset:0;opacity:0.03;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.8) 1px,transparent 0);background-size:28px 28px; }
+    .auth-left-content { position:relative;z-index:2;max-width:460px; }
+    .auth-left-logo { display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:40px; }
+    .auth-left-logo span { color:var(--saffron); }
+    .auth-left-heading { font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,3rem);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:20px; }
+    .auth-left-heading em { color:var(--saffron); display:block; font-style:italic; }
+    .auth-left-desc { color:rgba(255,255,255,0.55);font-size:0.95rem;line-height:1.7;margin-bottom:40px; }
+    .auth-features { display:flex;flex-direction:column;gap:14px;margin-bottom:40px; }
+    .auth-feature { display:flex;align-items:center;gap:14px; }
+    .af-icon { width:40px;height:40px;border-radius:10px;background:rgba(232,82,26,0.15);border:1px solid rgba(232,82,26,0.25);display:flex;align-items:center;justify-content:center;color:var(--saffron);font-size:0.95rem;flex-shrink:0; }
+    .af-text { color:rgba(255,255,255,0.7);font-size:0.87rem; }
+    .auth-cities { display:flex;flex-wrap:wrap;gap:8px; }
+    .auth-city-pill { padding:5px 12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:20px;font-size:0.75rem;color:rgba(255,255,255,0.55); }
+    .auth-right { display:flex;align-items:center;justify-content:center;padding:40px;background:var(--ivory); }
+    .auth-form-box { width:100%;max-width:440px; }
+    .auth-back { display:inline-flex;align-items:center;gap:6px;color:var(--charcoal-soft);font-size:0.82rem;text-decoration:none;margin-bottom:28px;transition:var(--transition); }
+    .auth-back:hover { color:var(--saffron); }
+    .auth-tabs { display:flex;background:var(--ivory-dark);border-radius:var(--radius);padding:4px;margin-bottom:32px; }
+    .auth-tab-btn { flex:1;padding:11px;border:none;background:transparent;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;color:var(--charcoal-soft);transition:var(--transition); }
+    .auth-tab-btn.active { background:var(--white);color:var(--charcoal);box-shadow:var(--shadow-sm); }
+    .auth-form { display:none; }
+    .auth-form.active { display:block; }
+    .auth-title { font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;margin-bottom:6px; }
+    .auth-subtitle { font-size:0.88rem;color:var(--charcoal-soft);margin-bottom:28px; }
+    .social-auth { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px; }
+    .social-auth-btn { display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--white);font-size:0.85rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'DM Sans',sans-serif; }
+    .social-auth-btn:hover { border-color:var(--saffron);background:var(--saffron-pale);color:var(--saffron); }
+    .divider-text { display:flex;align-items:center;gap:12px;margin-bottom:24px;color:var(--charcoal-soft);font-size:0.8rem; }
+    .divider-text::before,.divider-text::after { content:'';flex:1;height:1px;background:var(--border); }
+    .pwd-strength { height:4px;border-radius:2px;background:var(--ivory-dark);margin-top:6px;overflow:hidden; }
+    .pwd-strength-bar { height:100%;border-radius:2px;transition:all 0.3s ease;width:0; }
+    .pwd-hint { font-size:0.72rem;margin-top:4px; }
+    .form-row-2 { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+    .terms-row { display:flex;align-items:flex-start;gap:10px;font-size:0.82rem;color:var(--charcoal-soft);margin-bottom:20px; }
+    .terms-row input { margin-top:3px;accent-color:var(--saffron); }
+    .demo-box { background:var(--saffron-pale);border:1px solid rgba(232,82,26,0.2);border-radius:var(--radius-sm);padding:14px;margin-top:20px; }
+    .demo-box-title { font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--saffron);margin-bottom:8px; }
+    .demo-cred { display:flex;justify-content:space-between;font-size:0.8rem;padding:4px 0;color:var(--charcoal-mid); }
+    .demo-cred .key { color:var(--charcoal-soft); }
+    .demo-cred .val { font-weight:600;font-family:'Courier New',monospace; }
+    @media(max-width:900px){
+      .auth-wrapper{grid-template-columns:1fr;}
+      .auth-left{display:none;}
+      .auth-right{padding:80px 24px 40px;}
+    }
+    @media(max-width:480px){
+      .social-auth{grid-template-columns:1fr;}
+      .form-row-2{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-loader"><div class="loader-logo">🚗 Amit <span>Prime</span> Wheels<div class="loader-bar"><div class="loader-bar-fill"></div></div></div></div>
+
+<div class="auth-wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-glow-1"></div>
+    <div class="auth-left-glow-2"></div>
+    <div class="auth-left-pattern"></div>
+    <div class="auth-left-content">
+      <div class="auth-left-logo">
+        <div class="logo-badge">🚗</div>
+        Amit <span>Prime</span> Wheels
+      </div>
+      <h1 class="auth-left-heading">
+        India's Most
+        <em>Trusted</em>
+        Car Rentals
+      </h1>
+      <p class="auth-left-desc">Premium vehicles, transparent pricing, and seamless booking across India's top 7 cities. Start your journey today.</p>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="af-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="af-text"><strong style="color:var(--white)">100% Insured Fleet</strong> — Every car is fully insured & sanitised</div>
+        </div>
+        <div class="auth-feature">
+          <div class="af-icon"><i class="fas fa-tag"></i></div>
+          <div class="af-text"><strong style="color:var(--white)">Zero Hidden Charges</strong> — GST-inclusive transparent pricing</div>
+        </div>
+        <div class="auth-feature">
+          <div class="af-icon"><i class="fas fa-headset"></i></div>
+          <div class="af-text"><strong style="color:var(--white)">24/7 Roadside Support</strong> — We've got you covered, always</div>
+        </div>
+        <div class="auth-feature">
+          <div class="af-icon"><i class="fas fa-bolt"></i></div>
+          <div class="af-text"><strong style="color:var(--white)">Instant Confirmation</strong> — Book in 60 seconds, drive in minutes</div>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.3)">Available In</div>
+      <div class="auth-cities">
+        <span class="auth-city-pill">🏛️ Delhi</span>
+        <span class="auth-city-pill">🌊 Mumbai</span>
+        <span class="auth-city-pill">💻 Bangalore</span>
+        <span class="auth-city-pill">🏰 Hyderabad</span>
+        <span class="auth-city-pill">🕌 Lucknow</span>
+        <span class="auth-city-pill">🌉 Kolkata</span>
+        <span class="auth-city-pill">🌴 Chennai</span>
+      </div>
+      <div style="margin-top:32px;display:flex;gap:28px">
+        <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--white)">15K+</div><div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px">Happy Renters</div></div>
+        <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--white)">500+</div><div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px">Cars</div></div>
+        <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--saffron)">4.9★</div><div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px">Rating</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <a href="index.html" class="auth-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-login-btn" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab-btn" id="tab-register-btn" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <!-- ── LOGIN FORM ── -->
+      <div class="auth-form active" id="form-login">
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to manage your bookings</p>
+
+        <div class="social-auth">
+          <button class="social-auth-btn" onclick="socialLogin('Google')">
+            <span style="font-size:1rem">🌐</span> Google
+          </button>
+          <button class="social-auth-btn" onclick="socialLogin('Facebook')">
+            <span style="font-size:1rem">📘</span> Facebook
+          </button>
+        </div>
+        <div class="divider-text">or sign in with email</div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-group">
+            <i class="fas fa-envelope input-group-icon"></i>
+            <input type="email" class="form-control" id="login-email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="display:flex;justify-content:space-between">
+            Password
+            <a href="#" style="color:var(--saffron);font-size:0.82rem;font-weight:500" onclick="forgotPassword()">Forgot password?</a>
+          </label>
+          <div class="input-group">
+            <i class="fas fa-lock input-group-icon"></i>
+            <input type="password" class="form-control" id="login-pwd" placeholder="Enter your password"/>
+            <span class="input-group-right" onclick="togglePwd('login-pwd',this)"><i class="fas fa-eye"></i></span>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--charcoal-soft);margin-bottom:20px;cursor:pointer">
+          <input type="checkbox" id="remember-me" style="accent-color:var(--saffron)"> Keep me signed in
+        </label>
+
+        <button class="btn btn-primary btn-block btn-lg" onclick="handleLogin()">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+
+        <p style="text-align:center;font-size:0.85rem;margin-top:20px;color:var(--charcoal-soft)">
+          Don't have an account? <a href="#" style="color:var(--saffron);font-weight:600" onclick="switchAuthTab('register')">Create one free</a>
+        </p>
+
+        <!-- Demo credentials -->
+        <div class="demo-box">
+          <div class="demo-box-title">🔑 Demo Credentials</div>
+          <div class="demo-cred"><span class="key">User</span><span class="val">user@test.com / test123</span></div>
+          <div class="demo-cred"><span class="key">Admin</span><span class="val">admin@amitprime.com / admin123</span></div>
+          <button class="btn btn-outline btn-sm" style="margin-top:10px;width:100%" onclick="fillDemo()">
+            <i class="fas fa-magic"></i> Fill Demo Credentials
+          </button>
+        </div>
+      </div>
+
+      <!-- ── REGISTER FORM ── -->
+      <div class="auth-form" id="form-register">
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Join 15,000+ happy renters across India</p>
+
+        <div class="social-auth">
+          <button class="social-auth-btn" onclick="socialLogin('Google')">
+            <span style="font-size:1rem">🌐</span> Google
+          </button>
+          <button class="social-auth-btn" onclick="socialLogin('Facebook')">
+            <span style="font-size:1rem">📘</span> Facebook
+          </button>
+        </div>
+        <div class="divider-text">or register with email</div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control" id="reg-fname" placeholder="Rahul"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" id="reg-lname" placeholder="Sharma"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-group">
+            <i class="fas fa-envelope input-group-icon"></i>
+            <input type="email" class="form-control" id="reg-email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <div class="input-group">
+            <i class="fas fa-phone input-group-icon"></i>
+            <input type="tel" class="form-control" id="reg-phone" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <select class="form-control" id="reg-city">
+            <option value="">Select your city</option>
+            <option>Delhi</option><option>Mumbai</option><option>Bangalore</option>
+            <option>Hyderabad</option><option>Lucknow</option><option>Kolkata</option><option>Chennai</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <i class="fas fa-lock input-group-icon"></i>
+            <input type="password" class="form-control" id="reg-pwd" placeholder="Min 8 characters" oninput="checkPasswordStrength(this.value)"/>
+            <span class="input-group-right" onclick="togglePwd('reg-pwd',this)"><i class="fas fa-eye"></i></span>
+          </div>
+          <div class="pwd-strength"><div class="pwd-strength-bar" id="pwd-bar"></div></div>
+          <div class="pwd-hint" id="pwd-hint"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <div class="input-group">
+            <i class="fas fa-lock input-group-icon"></i>
+            <input type="password" class="form-control" id="reg-cpwd" placeholder="Re-enter password"/>
+          </div>
+        </div>
+        <div class="terms-row">
+          <input type="checkbox" id="reg-terms"/>
+          <span>I agree to the <a href="#" style="color:var(--saffron)">Terms of Service</a> and <a href="#" style="color:var(--saffron)">Privacy Policy</a> of Amit Prime Wheels</span>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" onclick="handleRegister()">
+          <i class="fas fa-user-plus"></i> Create My Account
+        </button>
+
+        <p style="text-align:center;font-size:0.85rem;margin-top:20px;color:var(--charcoal-soft)">
+          Already have an account? <a href="#" style="color:var(--saffron);font-weight:600" onclick="switchAuthTab('login')">Sign in</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Check URL for tab param
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tab') === 'register') switchAuthTab('register');
+  });
+
+  function switchAuthTab(tab) {
+    document.querySelectorAll('.auth-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    document.getElementById('tab-' + tab + '-btn').classList.add('active');
+    document.getElementById('form-' + tab).classList.add('active');
+  }
+
+  function togglePwd(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'fas fa-eye-slash';
+    } else {
+      input.type = 'password';
+      icon.className = 'fas fa-eye';
+    }
+  }
+
+  function checkPasswordStrength(pwd) {
+    const bar = document.getElementById('pwd-bar');
+    const hint = document.getElementById('pwd-hint');
+    if (!bar || !hint) return;
+    let score = 0;
+    if (pwd.length >= 8) score++;
+    if (/[A-Z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+    const levels = [
+      { label: '', color: '', width: '0%' },
+      { label: 'Weak', color: 'var(--error)', width: '25%' },
+      { label: 'Fair', color: 'var(--warning)', width: '50%' },
+      { label: 'Good', color: 'var(--gold)', width: '75%' },
+      { label: 'Strong', color: 'var(--success)', width: '100%' },
+    ];
+    const level = levels[score] || levels[0];
+    bar.style.width = level.width;
+    bar.style.background = level.color;
+    hint.textContent = level.label ? `Password strength: ${level.label}` : '';
+    hint.style.color = level.color;
+  }
+
+  function handleLogin() {
+    const email = document.getElementById('login-email').value.trim();
+    const pwd = document.getElementById('login-pwd').value;
+    if (!email || !pwd) { showToast('Please enter email and password', 'error'); return; }
+    if (!email.includes('@')) { showToast('Please enter a valid email address', 'error'); return; }
+
+    const btn = document.querySelector('#form-login .btn-primary');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In…';
+
+    setTimeout(() => {
+      if ((email === 'admin@amitprime.com' && pwd === 'admin123') || (email === 'user@test.com' && pwd === 'test123') || (email && pwd.length >= 6)) {
+        showToast('Welcome back! Redirecting to dashboard…', 'success');
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+      } else {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+        showToast('Invalid credentials. Try demo credentials below.', 'error');
+      }
+    }, 1400);
+  }
+
+  function handleRegister() {
+    const fname = document.getElementById('reg-fname').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const phone = document.getElementById('reg-phone').value.trim();
+    const pwd = document.getElementById('reg-pwd').value;
+    const cpwd = document.getElementById('reg-cpwd').value;
+    const terms = document.getElementById('reg-terms').checked;
+
+    if (!fname || !email || !phone) { showToast('Please fill in all required fields', 'error'); return; }
+    if (pwd !== cpwd) { showToast('Passwords do not match', 'error'); return; }
+    if (pwd.length < 8) { showToast('Password must be at least 8 characters', 'error'); return; }
+    if (!terms) { showToast('Please accept the Terms of Service', 'error'); return; }
+
+    const btn = document.querySelector('#form-register .btn-primary');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account…';
+
+    setTimeout(() => {
+      showToast(`Welcome, ${fname}! Account created successfully 🎉`, 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1400);
+    }, 1800);
+  }
+
+  function socialLogin(provider) {
+    showToast(`${provider} login coming soon! Use email login for now.`, 'info');
+  }
+
+  function forgotPassword() {
+    const email = document.getElementById('login-email').value.trim();
+    if (!email) { showToast('Please enter your email address first', 'info'); return; }
+    showToast(`Password reset link sent to ${email}`, 'success');
+  }
+
+  function fillDemo() {
+    document.getElementById('login-email').value = 'user@test.com';
+    document.getElementById('login-pwd').value = 'test123';
+    showToast('Demo credentials filled!', 'info');
+  }
+</script>
+</body>
+</html>

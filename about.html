@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>About Us — Amit Prime Wheels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .about-hero { background: linear-gradient(135deg, #1C1C1E 0%, #2D2A24 50%, #1C1C1E 100%); padding: 120px 0 80px; position: relative; overflow: hidden; }
+    .about-hero-pattern { position:absolute;inset:0;opacity:0.03;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.8) 1px,transparent 0);background-size:28px 28px; }
+    .about-hero-glow { position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(232,82,26,0.12) 0%,transparent 70%);top:-150px;right:-150px; }
+    .about-hero-glow-2 { position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(200,146,42,0.08) 0%,transparent 70%);bottom:-100px;left:-100px; }
+    .about-hero-diagonal { position:absolute;bottom:-2px;left:0;right:0;z-index:2; }
+    .about-grid { display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center; }
+    .about-img-stack { position:relative; }
+    .about-main-card { background:linear-gradient(135deg,var(--charcoal) 0%,#2D2A24 100%);border-radius:var(--radius-xl);padding:40px;text-align:center;border:1px solid rgba(255,255,255,0.08);position:relative;overflow:hidden; }
+    .about-main-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--saffron),var(--gold)); }
+    .about-emoji-big { font-size:7rem;display:block;margin:16px 0;animation:floatEmoji 3s ease-in-out infinite; }
+    @keyframes floatEmoji { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .about-card-overlay { position:absolute;bottom:20px;left:20px;right:20px;background:rgba(0,0,0,0.35);backdrop-filter:blur(8px);border-radius:var(--radius);padding:14px;border:1px solid rgba(255,255,255,0.08); }
+    .floating-stat-card { position:absolute;background:var(--white);border-radius:var(--radius-lg);padding:14px 18px;box-shadow:var(--shadow-lg);border:1px solid var(--border); }
+    .fsc-1 { top:-20px;right:-20px; }
+    .fsc-2 { bottom:80px;left:-24px; }
+    .fsc-num { font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--saffron); }
+    .fsc-lbl { font-size:0.72rem;color:var(--charcoal-soft);margin-top:1px; }
+    .values-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+    .value-card { padding:28px 22px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);transition:var(--transition-slow);text-align:center; }
+    .value-card:hover { transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(232,82,26,0.2); }
+    .value-icon { font-size:2.2rem;display:block;margin-bottom:14px;transition:transform 0.3s ease; }
+    .value-card:hover .value-icon { transform:scale(1.15) rotate(-5deg); }
+    .team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:22px; }
+    .team-card { background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;text-align:center;transition:var(--transition-slow); }
+    .team-card:hover { transform:translateY(-6px);box-shadow:var(--shadow-lg); }
+    .team-avatar { width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--white);margin:0 auto 14px;border:3px solid rgba(232,82,26,0.15); }
+    .team-name { font-weight:700;font-size:0.95rem;margin-bottom:3px; }
+    .team-role { font-size:0.78rem;color:var(--saffron);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px; }
+    .team-bio { font-size:0.8rem;color:var(--charcoal-soft);line-height:1.6; }
+    .timeline-wrap { position:relative;padding-left:48px; }
+    .timeline-line { position:absolute;left:18px;top:8px;bottom:0;width:2px;background:linear-gradient(180deg,var(--saffron),var(--gold),rgba(200,146,42,0.2)); }
+    .tl-item { position:relative;margin-bottom:36px; }
+    .tl-dot { position:absolute;left:-38px;top:4px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));border:3px solid var(--white);box-shadow:0 0 0 3px rgba(232,82,26,0.2); }
+    .tl-year { font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--saffron);margin-bottom:5px; }
+    .tl-title { font-weight:700;font-size:0.95rem;color:var(--charcoal);margin-bottom:4px; }
+    .tl-text { font-size:0.85rem;color:var(--charcoal-soft);line-height:1.6; }
+    .awards-row { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+    .award-card { background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;display:flex;gap:14px;align-items:flex-start;transition:var(--transition); }
+    .award-card:hover { border-color:rgba(200,146,42,0.4);box-shadow:var(--shadow-md); }
+    .award-icon { font-size:2rem;flex-shrink:0; }
+    .award-title { font-weight:700;font-size:0.9rem;margin-bottom:3px; }
+    .award-sub { font-size:0.78rem;color:var(--charcoal-soft); }
+    .stats-bar-section { background:var(--charcoal);padding:64px 0; }
+    .stats-bar { display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.07); }
+    .stats-bar-item { padding:32px 20px;text-align:center;background:var(--charcoal); }
+    .sb-num { font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--white); }
+    .sb-lbl { font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-top:4px; }
+    .faq-item { border-bottom:1px solid var(--border);padding:18px 0; }
+    .faq-question { display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;font-size:0.95rem;color:var(--charcoal);padding-right:10px; }
+    .faq-question:hover { color:var(--saffron); }
+    .faq-icon { color:var(--saffron);font-size:0.9rem;transition:transform 0.3s ease;flex-shrink:0; }
+    .faq-item.open .faq-icon { transform:rotate(180deg); }
+    .faq-answer { display:none;padding-top:12px;font-size:0.88rem;color:var(--charcoal-soft);line-height:1.7; }
+    .faq-item.open .faq-answer { display:block; }
+    @media(max-width:1000px){ .about-grid{grid-template-columns:1fr} .about-img-stack{display:none} .values-grid{grid-template-columns:repeat(2,1fr)} .team-grid{grid-template-columns:repeat(2,1fr)} .awards-row{grid-template-columns:1fr} .stats-bar{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:640px){ .values-grid{grid-template-columns:1fr} .team-grid{grid-template-columns:1fr 1fr} }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">🚗 Amit <span>Prime</span> Wheels<div class="loader-bar"><div class="loader-bar-fill"></div></div></div></div>
+
+<nav class="navbar hero-nav" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="logo-badge">🚗</div>Amit <span class="brand-accent">Prime</span> Wheels</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html">Home</a></li><li><a href="cars.html">Cars</a></li>
+      <li><a href="about.html" class="active">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i><span class="theme-label">Dark</span></button>
+      <a href="login.html" class="btn btn-outline-white btn-sm">Login</a>
+      <a href="login.html?tab=register" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="navbar-toggle" onclick="document.getElementById('mobile-nav').classList.add('open');document.body.style.overflow='hidden'"><i class="fas fa-bars"></i></button>
+    </div>
+  </div></div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <span class="mobile-nav-logo">Amit <span>Prime</span></span>
+  <button class="mobile-nav-close" onclick="document.getElementById('mobile-nav').classList.remove('open');document.body.style.overflow=''"><i class="fas fa-times"></i></button>
+  <a href="index.html">Home</a><a href="cars.html">Cars</a>
+  <a href="about.html" class="active">About</a><a href="contact.html">Contact</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="about-hero">
+  <div class="about-hero-pattern"></div>
+  <div class="about-hero-glow"></div>
+  <div class="about-hero-glow-2"></div>
+  <div class="about-hero-diagonal"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 70 L1440 0 L1440 70 Z" fill="#FAF8F3"/></svg></div>
+  <div class="container" style="position:relative;z-index:3;padding-top:20px">
+    <div class="about-grid">
+      <div>
+        <div class="hero-eyebrow" style="color:var(--gold-light);border-color:rgba(200,146,42,0.4);background:rgba(255,255,255,0.06)">🇮🇳 Our Story</div>
+        <h1 style="color:var(--white);margin:16px 0;font-size:clamp(2rem,4vw,3.5rem)">
+          Driving India's
+          <em style="color:var(--saffron);display:block;font-style:italic">Journey Forward</em>
+        </h1>
+        <p style="color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.8;max-width:500px;margin-bottom:32px">
+          Founded in 2019, Amit Prime Wheels started with a single goal — to make premium car rentals accessible, transparent, and truly hassle-free for every Indian traveller. Today, we're proud to serve 15,000+ customers across 7 major Indian cities.
+        </p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="cars.html" class="btn btn-primary btn-lg"><i class="fas fa-car"></i> Browse Our Fleet</a>
+          <a href="contact.html" class="btn btn-outline-white btn-lg"><i class="fas fa-envelope"></i> Contact Us</a>
+        </div>
+      </div>
+      <div class="about-img-stack">
+        <div class="about-main-card">
+          <span class="about-emoji-big">🚗</span>
+          <div class="about-card-overlay">
+            <div style="color:rgba(255,255,255,0.5);font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">Since 2019</div>
+            <div style="color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700">Serving Pan India with Premium Cars</div>
+          </div>
+        </div>
+        <div class="floating-stat-card fsc-1">
+          <div class="fsc-num">500+</div>
+          <div class="fsc-lbl">Premium Cars</div>
+        </div>
+        <div class="floating-stat-card fsc-2">
+          <div class="fsc-num">4.9★</div>
+          <div class="fsc-lbl">Customer Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ═══ -->
+<div class="stats-bar-section">
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stats-bar-item animate-up"><div class="sb-num">15,000+</div><div class="sb-lbl">Happy Customers</div></div>
+      <div class="stats-bar-item animate-up anim-delay-1"><div class="sb-num">500+</div><div class="sb-lbl">Cars in Fleet</div></div>
+      <div class="stats-bar-item animate-up anim-delay-2"><div class="sb-num">7</div><div class="sb-lbl">Cities Covered</div></div>
+      <div class="stats-bar-item animate-up anim-delay-3"><div class="sb-num">4.9★</div><div class="sb-lbl" style="color:var(--gold-light)">Avg Rating</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MISSION & VALUES ═══ -->
+<section class="section-pad" style="background:var(--ivory)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px" class="animate-up">
+      <div class="eyebrow">Our Core Values</div>
+      <h2 class="section-title">What We <em>Stand For</em></h2>
+      <div class="title-underline centered"></div>
+      <p class="section-subtitle centered">Every decision we make is rooted in these principles</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card animate-up">
+        <span class="value-icon">🛡️</span>
+        <h4>Safety First</h4>
+        <p style="font-size:0.85rem">Every vehicle undergoes 55-point safety inspection before every rental. Your life matters more than any booking.</p>
+      </div>
+      <div class="value-card animate-up anim-delay-1">
+        <span class="value-icon">💎</span>
+        <h4>Unmatched Quality</h4>
+        <p style="font-size:0.85rem">We maintain the highest standards for vehicle cleanliness, condition, and performance — no exceptions.</p>
+      </div>
+      <div class="value-card animate-up anim-delay-2">
+        <span class="value-icon">🤝</span>
+        <h4>Customer Trust</h4>
+        <p style="font-size:0.85rem">Transparent pricing, zero hidden charges, and honest communication — because trust is our most valuable asset.</p>
+      </div>
+      <div class="value-card animate-up">
+        <span class="value-icon">⚡</span>
+        <h4>Speed & Efficiency</h4>
+        <p style="font-size:0.85rem">Book in 60 seconds, confirm instantly. We respect your time as much as you do.</p>
+      </div>
+      <div class="value-card animate-up anim-delay-1">
+        <span class="value-icon">🌿</span>
+        <h4>Sustainability</h4>
+        <p style="font-size:0.85rem">Growing our EV and CNG fleet every quarter. Committed to a greener, cleaner India by 2030.</p>
+      </div>
+      <div class="value-card animate-up anim-delay-2">
+        <span class="value-icon">🇮🇳</span>
+        <h4>Made for India</h4>
+        <p style="font-size:0.85rem">Built specifically for Indian roads, cities, and travellers — from mountain highways to city streets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OUR STORY / TIMELINE ═══ -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+      <div class="animate-up">
+        <div class="eyebrow">Our Journey</div>
+        <h2 class="section-title">How We <em>Got Here</em></h2>
+        <div class="title-underline"></div>
+        <p style="margin-bottom:32px">From a small startup in Delhi to a pan-India car rental platform — here's our story of growth, grit, and gratitude.</p>
+        <div class="timeline-wrap">
+          <div class="timeline-line"></div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2019 — The Beginning</div>
+            <div class="tl-title">Founded in Delhi with 12 cars</div>
+            <div class="tl-text">Amit Verma launched the company with a fleet of 12 vehicles and a vision to make quality car rentals accessible to every Indian traveller.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2020 — Pandemic Pivot</div>
+            <div class="tl-title">Built the online booking platform</div>
+            <div class="tl-text">During lockdown, we invested heavily in digital infrastructure — creating the seamless booking experience you use today.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2021 — City Expansion</div>
+            <div class="tl-title">Launched in Mumbai & Bangalore</div>
+            <div class="tl-text">Crossed 5,000 customers and expanded to Mumbai and Bangalore with 100+ cars across 3 cities.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2023 — Electric Future</div>
+            <div class="tl-title">Launched EV fleet with Tata Nexon</div>
+            <div class="tl-text">Added our first batch of 25 electric vehicles. Committed to having 30% EV fleet by 2025.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2024 — Pan India</div>
+            <div class="tl-title">Now serving 7 cities, 15,000+ customers</div>
+            <div class="tl-text">Today, Amit Prime Wheels operates across Delhi, Mumbai, Bangalore, Hyderabad, Lucknow, Kolkata, and Chennai with 500+ premium vehicles.</div>
+          </div>
+        </div>
+      </div>
+      <div class="animate-up anim-delay-2">
+        <div class="eyebrow">Recognition</div>
+        <h2 class="section-title">Awards & <em>Milestones</em></h2>
+        <div class="title-underline"></div>
+        <div class="awards-row">
+          <div class="award-card">
+            <span class="award-icon">🏆</span>
+            <div><div class="award-title">Best Car Rental Startup</div><div class="award-sub">StartupIndia Awards 2022</div></div>
+          </div>
+          <div class="award-card">
+            <span class="award-icon">⭐</span>
+            <div><div class="award-title">4.9★ Google Rating</div><div class="award-sub">2,400+ verified customer reviews</div></div>
+          </div>
+          <div class="award-card">
+            <span class="award-icon">🌿</span>
+            <div><div class="award-title">Green Business Certified</div><div class="award-sub">India Sustainability Council 2023</div></div>
+          </div>
+          <div class="award-card">
+            <span class="award-icon">🛡️</span>
+            <div><div class="award-title">Zero Accident Fleet</div><div class="award-sub">12 consecutive months, 2023–24</div></div>
+          </div>
+          <div class="award-card">
+            <span class="award-icon">📱</span>
+            <div><div class="award-title">Best Travel App UI</div><div class="award-sub">India Design Awards 2024</div></div>
+          </div>
+          <div class="award-card">
+            <span class="award-icon">🤝</span>
+            <div><div class="award-title">Customer Choice Award</div><div class="award-sub">TrustPilot India 2024</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEAM ═══ -->
+<section class="section-pad" style="background:var(--ivory)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px" class="animate-up">
+      <div class="eyebrow">The People</div>
+      <h2 class="section-title">Meet Our <em>Team</em></h2>
+      <div class="title-underline centered"></div>
+      <p class="section-subtitle centered">Passionate individuals dedicated to your perfect drive</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card animate-up">
+        <div class="team-avatar">A</div>
+        <div class="team-name">Amit Verma</div>
+        <div class="team-role">Founder & CEO</div>
+        <div class="team-bio">Automotive enthusiast with 12 years in mobility. Passionate about making India's roads safer and travel smoother.</div>
+      </div>
+      <div class="team-card animate-up anim-delay-1">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1565C0,#42A5F5)">P</div>
+        <div class="team-name">Priya Kapoor</div>
+        <div class="team-role">Head of Operations</div>
+        <div class="team-bio">Ex-Ola, 8 years in fleet management. Ensures every car is inspection-ready and every pickup is on time.</div>
+      </div>
+      <div class="team-card animate-up anim-delay-2">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#2E7D32,#66BB6A)">R</div>
+        <div class="team-name">Rahul Mehta</div>
+        <div class="team-role">CTO</div>
+        <div class="team-bio">Full-stack engineer who built our booking platform from scratch. Obsessed with performance and user experience.</div>
+      </div>
+      <div class="team-card animate-up anim-delay-3">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#6A1B9A,#AB47BC)">S</div>
+        <div class="team-name">Sunita Rao</div>
+        <div class="team-role">Customer Success</div>
+        <div class="team-bio">Leads our 24/7 support team. Has personally resolved 10,000+ customer queries with a 98% satisfaction rate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start">
+      <div class="animate-up">
+        <div class="eyebrow">Got Questions?</div>
+        <h2 class="section-title">Frequently <em>Asked</em></h2>
+        <div class="title-underline"></div>
+        <p style="margin-bottom:28px">Everything you need to know about renting with Amit Prime Wheels.</p>
+        <div style="background:var(--charcoal);border-radius:var(--radius-xl);padding:28px;text-align:center">
+          <div style="font-size:2rem;margin-bottom:12px">📞</div>
+          <div style="color:var(--white);font-weight:700;margin-bottom:6px">Still have questions?</div>
+          <div style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-bottom:16px">Our team is available round the clock</div>
+          <a href="contact.html" class="btn btn-primary btn-block"><i class="fas fa-headset"></i> Contact Support</a>
+        </div>
+      </div>
+      <div class="animate-up anim-delay-1" id="faq-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="cta-glow-1"></div><div class="cta-glow-2"></div>
+  <div class="container text-center" style="position:relative;z-index:2">
+    <div class="animate-up">
+      <div class="eyebrow" style="color:var(--gold-light);justify-content:center">Join The Family</div>
+      <h2 style="color:var(--white);font-size:clamp(1.8rem,4vw,3rem);margin-bottom:16px">Ready to <em style="color:var(--saffron)">Drive?</em></h2>
+      <p style="color:rgba(255,255,255,0.6);max-width:460px;margin:0 auto 36px">15,000+ Indians trust us. Your perfect ride is just one booking away.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="cars.html" class="btn btn-primary btn-xl"><i class="fas fa-car"></i> Browse Cars</a>
+        <a href="login.html?tab=register" class="btn btn-outline-white btn-xl"><i class="fas fa-user-plus"></i> Create Account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🚗 Amit <span>Prime</span> Wheels</div>
+        <p class="footer-desc">India's premium car rental platform. 500+ vehicles in 7 cities. Drive your story.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Browse Cars</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Car Types</div>
+        <ul class="footer-links">
+          <li><a href="cars.html?category=Hatchback">Hatchback</a></li>
+          <li><a href="cars.html?category=Sedan">Sedan</a></li>
+          <li><a href="cars.html?category=SUV">SUV</a></li>
+          <li><a href="cars.html?category=Luxury">Luxury</a></li>
+          <li><a href="cars.html?fuel=Electric">Electric</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i> +91 70073 05925</div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i> ujjwal.y3573@gmail.com</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Pan India</div>
+        <div class="footer-contact-item"><i class="fas fa-clock"></i> 24/7 Support</div>
+      </div>
+    </div>
+    <div class="divider-gold"></div>
+    <div class="footer-bottom">
+      <span>© 2024 Amit Prime Wheels. All rights reserved.</span>
+      <div style="display:flex;align-items:center;gap:4px;color:rgba(255,255,255,0.3)"><i class="fas fa-heart" style="color:var(--saffron)"></i> Made for India</div>
+    </div>
+  </div>
+</footer>
+<button id="back-top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Build FAQ
+  document.getElementById('faq-list').innerHTML = APW_DATA.faqs.map((faq, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-question" onclick="toggleFaq(${i})">
+        <span>${faq.q}</span>
+        <i class="fas fa-chevron-down faq-icon"></i>
+      </div>
+      <div class="faq-answer">${faq.a}</div>
+    </div>
+  `).join('');
+
+  function toggleFaq(idx) {
+    const item = document.getElementById('faq-' + idx);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => document.querySelectorAll('.animate-up').forEach(el => el.classList.add('in-view')), 200);
+  });
+</script>
+</body>
+</html>

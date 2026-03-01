@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Book Your Car — Amit Prime Wheels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .booking-section-card { background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px;margin-bottom:24px; }
+    .booking-section-title { font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:24px; }
+    .booking-section-num { width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;flex-shrink:0; }
+    .success-wrapper { background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:60px 40px;text-align:center;max-width:560px;margin:0 auto; }
+    .success-icon { font-size:4rem;margin-bottom:20px;animation:bounceIn 0.6s ease; }
+    @keyframes bounceIn { 0%{transform:scale(0)} 60%{transform:scale(1.1)} 100%{transform:scale(1)} }
+    .success-booking-id { background:var(--ivory);border:1px dashed var(--saffron);border-radius:var(--radius-sm);padding:12px 20px;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--saffron);letter-spacing:2px;margin:16px 0; }
+    .success-detail-row { display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:0.88rem; }
+    .success-detail-row:last-child { border-bottom:none; }
+    .success-detail-row .label { color:var(--charcoal-soft); }
+    .success-detail-row .val { font-weight:600;color:var(--charcoal); }
+    .trust-row { display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px; }
+    .trust-badge { display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--ivory);border:1px solid var(--border);border-radius:20px;font-size:0.78rem;font-weight:600;color:var(--charcoal-soft); }
+    .trust-badge i { color:var(--saffron); }
+    .step-indicator { display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:36px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">🚗 Amit <span>Prime</span> Wheels<div class="loader-bar"><div class="loader-bar-fill"></div></div></div></div>
+
+<nav class="navbar solid" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="logo-badge">🚗</div>Amit <span class="brand-accent">Prime</span> Wheels</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html">Home</a></li><li><a href="cars.html">Cars</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i><span class="theme-label">Dark</span></button>
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <button class="navbar-toggle" onclick="document.getElementById('mobile-nav').classList.add('open');document.body.style.overflow='hidden'"><i class="fas fa-bars"></i></button>
+    </div>
+  </div></div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <span class="mobile-nav-logo">Amit <span>Prime</span></span>
+  <button class="mobile-nav-close" onclick="document.getElementById('mobile-nav').classList.remove('open');document.body.style.overflow=''"><i class="fas fa-times"></i></button>
+  <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="contact.html">Contact</a>
+</div>
+
+<div class="page-banner" style="padding:100px 0 40px">
+  <div class="page-banner-glow"></div>
+  <div class="container page-banner-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><a href="cars.html">Cars</a><i class="fas fa-chevron-right"></i><span>Booking</span></div>
+    <h1>Complete Your <span style="color:var(--saffron)">Booking</span></h1>
+  </div>
+</div>
+
+<div class="container" style="padding:40px 24px 80px">
+  <!-- Step Indicator -->
+  <div class="step-indicator">
+    <div class="booking-step active" id="step-1"><div class="step-num">1</div><span>Rental Details</span></div>
+    <div class="step-connector"></div>
+    <div class="booking-step" id="step-2"><div class="step-num">2</div><span>Driver Info</span></div>
+    <div class="step-connector"></div>
+    <div class="booking-step" id="step-3"><div class="step-num">3</div><span>Payment</span></div>
+    <div class="step-connector"></div>
+    <div class="booking-step" id="step-4"><div class="step-num">✓</div><span>Confirmed</span></div>
+  </div>
+
+  <!-- BOOKING FORM -->
+  <div id="booking-form-section">
+    <div class="booking-layout">
+      <div>
+        <!-- Step 1: Dates -->
+        <div class="booking-section-card">
+          <div class="booking-section-title"><div class="booking-section-num">1</div>Rental Dates & Location</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-calendar" style="color:var(--saffron)"></i> Pickup Date *</label>
+              <input type="date" class="form-control" id="b-pickup" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-calendar-check" style="color:var(--saffron)"></i> Return Date *</label>
+              <input type="date" class="form-control" id="b-return" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label"><i class="fas fa-map-marker-alt" style="color:var(--saffron)"></i> Pickup Location / Address</label>
+            <input type="text" class="form-control" id="b-location" placeholder="Enter your hotel, home, or landmark…"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label"><i class="fas fa-moon" style="color:var(--saffron)"></i> Trip Type</label>
+            <select class="form-control" id="b-trip-type">
+              <option>Local (Within City)</option>
+              <option>Outstation (One Way)</option>
+              <option>Outstation (Round Trip)</option>
+              <option>Airport Transfer</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2: Driver Info -->
+        <div class="booking-section-card">
+          <div class="booking-section-title"><div class="booking-section-num">2</div>Driver Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <div class="input-group"><i class="fas fa-user input-group-icon"></i><input type="text" class="form-control" id="b-name" placeholder="As on driving license"/></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <div class="input-group"><i class="fas fa-phone input-group-icon"></i><input type="tel" class="form-control" id="b-phone" placeholder="+91 XXXXX XXXXX"/></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <div class="input-group"><i class="fas fa-envelope input-group-icon"></i><input type="email" class="form-control" id="b-email" placeholder="email@example.com"/></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Driving License No. *</label>
+              <div class="input-group"><i class="fas fa-id-card input-group-icon"></i><input type="text" class="form-control" id="b-license" placeholder="DL-XXXXXXXXXXXXXXX"/></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Age *</label>
+              <input type="number" class="form-control" id="b-age" placeholder="Must be 21+" min="21" max="75"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Emergency Contact</label>
+              <input type="tel" class="form-control" id="b-emergency" placeholder="+91 XXXXX XXXXX"/>
+            </div>
+          </div>
+          <div class="alert alert-info" style="font-size:0.82rem">
+            <i class="fas fa-info-circle"></i>
+            Documents needed at pickup: Original DL + Aadhaar/Passport (or any Govt. photo ID)
+          </div>
+        </div>
+
+        <!-- Step 3: Payment -->
+        <div class="booking-section-card">
+          <div class="booking-section-title"><div class="booking-section-num">3</div>Choose Payment Method</div>
+          <div class="payment-option selected" data-payment="razorpay" onclick="selectPayment('razorpay')">
+            <input type="radio" name="payment" value="razorpay" checked/>
+            <div class="payment-icon-box" style="background:rgba(45,105,255,0.08)">💳</div>
+            <div><div class="payment-name">Razorpay</div><div class="payment-desc">UPI, Cards, Net Banking, Wallets — All Indian options</div></div>
+            <span class="badge badge-success" style="margin-left:auto">Recommended</span>
+          </div>
+          <div class="payment-option" data-payment="stripe" onclick="selectPayment('stripe')">
+            <input type="radio" name="payment" value="stripe"/>
+            <div class="payment-icon-box" style="background:rgba(99,91,255,0.08)">🌐</div>
+            <div><div class="payment-name">Stripe</div><div class="payment-desc">International credit/debit cards, Apple Pay, Google Pay</div></div>
+          </div>
+          <div class="payment-option" data-payment="cod" onclick="selectPayment('cod')">
+            <input type="radio" name="payment" value="cod"/>
+            <div class="payment-icon-box" style="background:rgba(46,125,50,0.08)">💵</div>
+            <div><div class="payment-name">Cash on Delivery</div><div class="payment-desc">Pay cash when you pick up the car</div></div>
+          </div>
+
+          <!-- Card details (shown for stripe) -->
+          <div id="card-details" style="display:none;margin-top:20px;padding:20px;background:var(--ivory);border-radius:var(--radius);border:1px solid var(--border)">
+            <div class="form-group">
+              <label class="form-label">Card Number</label>
+              <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" id="card-number" oninput="formatCard(this)"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Expiry</label><input type="text" class="form-control" placeholder="MM / YY" maxlength="7"/></div>
+              <div class="form-group"><label class="form-label">CVV</label><input type="text" class="form-control" placeholder="•••" maxlength="4"/></div>
+            </div>
+            <div class="form-group"><label class="form-label">Cardholder Name</label><input type="text" class="form-control" placeholder="Name on card"/></div>
+          </div>
+
+          <div style="margin-top:20px">
+            <label class="filter-option" style="font-weight:600;color:var(--charcoal)">
+              <input type="checkbox" id="b-terms" style="accent-color:var(--saffron)">
+              I agree to the <a href="#" style="color:var(--saffron)">Terms & Conditions</a> and <a href="#" style="color:var(--saffron)">Rental Policy</a>
+            </label>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-badge"><i class="fas fa-lock"></i> 256-bit SSL</div>
+            <div class="trust-badge"><i class="fas fa-shield-alt"></i> PCI Compliant</div>
+            <div class="trust-badge"><i class="fas fa-undo"></i> Free Cancellation</div>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-xl" id="book-submit-btn" onclick="submitBooking()" style="margin-top:24px;padding:18px;font-size:1rem">
+            <i class="fas fa-lock"></i> Confirm &amp; Pay <span id="book-btn-price">₹0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div>
+        <div class="order-summary-card">
+          <div class="order-summary-header">
+            <h3>Order Summary</h3>
+          </div>
+          <div class="order-summary-body">
+            <div class="order-summary-car">
+              <span class="order-summary-emoji" id="summary-car-emoji">🚗</span>
+              <div>
+                <div class="order-summary-car-name" id="summary-car-name">Loading…</div>
+                <div class="order-summary-car-info" id="summary-car-info">—</div>
+                <div id="summary-price-per-day" style="font-size:0.82rem;color:var(--saffron);font-weight:700;margin-top:4px">—</div>
+              </div>
+            </div>
+
+            <div class="price-breakdown">
+              <div class="price-row"><span><i class="fas fa-calendar" style="color:var(--saffron)"></i> Pickup</span><span id="summary-pickup" style="font-weight:600">—</span></div>
+              <div class="price-row"><span><i class="fas fa-calendar-check" style="color:var(--saffron)"></i> Return</span><span id="summary-return" style="font-weight:600">—</span></div>
+              <div class="price-row"><span><i class="fas fa-moon" style="color:var(--saffron)"></i> Duration</span><span id="summary-days" style="font-weight:600">— days</span></div>
+              <div class="price-row"><span>Base Amount</span><span id="summary-base">—</span></div>
+              <div class="price-row"><span>GST (18%)</span><span id="summary-gst">—</span></div>
+              <div class="price-row total"><span>Total Payable</span><span class="price-val" id="summary-total">—</span></div>
+            </div>
+
+            <div style="background:var(--saffron-pale);border:1px solid rgba(232,82,26,0.2);border-radius:var(--radius-sm);padding:12px;margin-top:4px">
+              <div style="font-size:0.78rem;color:var(--saffron);font-weight:600;display:flex;align-items:center;gap:6px">
+                <i class="fas fa-tag"></i> Inclusions
+              </div>
+              <ul style="margin-top:8px;padding-left:0;list-style:none;font-size:0.78rem;color:var(--charcoal-mid)">
+                <li style="padding:3px 0">✅ Full insurance coverage</li>
+                <li style="padding:3px 0">✅ 300 km/day included</li>
+                <li style="padding:3px 0">✅ 24/7 roadside assistance</li>
+                <li style="padding:3px 0">✅ Free cancellation (24h before)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Need Help -->
+        <div style="background:var(--charcoal);border-radius:var(--radius-lg);padding:20px;margin-top:16px;text-align:center">
+          <div style="font-size:1.5rem;margin-bottom:8px">🤝</div>
+          <div style="color:var(--white);font-weight:700;margin-bottom:6px;font-size:0.95rem">Need Help?</div>
+          <div style="color:rgba(255,255,255,0.5);font-size:0.8rem;margin-bottom:12px">Our team is available 24/7</div>
+          <a href="tel:+917007305925" class="btn btn-outline-white btn-sm btn-block"><i class="fas fa-phone"></i> +91 70073 05925</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS SCREEN -->
+  <div id="booking-success" style="display:none">
+    <div class="success-wrapper">
+      <div class="success-icon">🎉</div>
+      <h2 style="margin-bottom:8px">Booking Confirmed!</h2>
+      <p style="color:var(--charcoal-soft);margin-bottom:20px">Your car has been successfully booked. Check your email for confirmation.</p>
+      <div class="success-booking-id" id="success-booking-id">APW-2024-XXXXX</div>
+
+      <div style="background:var(--ivory);border-radius:var(--radius-lg);padding:20px;margin:20px 0;text-align:left">
+        <div class="success-detail-row">
+          <span class="label">Car</span>
+          <span class="val"><span id="success-car-emoji"></span> <span id="success-car-name"></span></span>
+        </div>
+        <div class="success-detail-row">
+          <span class="label">Pickup Date</span>
+          <span class="val" id="success-pickup"></span>
+        </div>
+        <div class="success-detail-row">
+          <span class="label">Return Date</span>
+          <span class="val" id="success-return"></span>
+        </div>
+        <div class="success-detail-row">
+          <span class="label">Duration</span>
+          <span class="val" id="success-days"></span>
+        </div>
+        <div class="success-detail-row">
+          <span class="label">Payment</span>
+          <span class="val"><span id="success-payment"></span> · <span class="badge badge-success" style="font-size:0.7rem">Paid</span></span>
+        </div>
+        <div class="success-detail-row">
+          <span class="label">Total Paid</span>
+          <span class="val" style="color:var(--saffron);font-size:1.1rem;font-family:'Cormorant Garamond',serif;font-weight:700" id="success-total"></span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+        <a href="dashboard.html" class="btn btn-primary btn-lg"><i class="fas fa-tachometer-alt"></i> View Dashboard</a>
+        <a href="cars.html" class="btn btn-ghost btn-lg"><i class="fas fa-car"></i> Browse More</a>
+      </div>
+      <div style="margin-top:20px;font-size:0.82rem;color:var(--charcoal-soft)">A confirmation has been sent to your email & phone</div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:24px 0;border-top:1px solid rgba(255,255,255,0.06)">
+    <span style="color:rgba(255,255,255,0.3);font-size:0.82rem">© 2024 Amit Prime Wheels</span>
+    <a href="cars.html" style="color:rgba(255,255,255,0.4);font-size:0.82rem;text-decoration:none">Browse Cars</a>
+  </div></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+<script>
+  function selectPayment(method) {
+    selectedPayment = method;
+    document.querySelectorAll('.payment-option').forEach(opt => {
+      opt.classList.toggle('selected', opt.dataset.payment === method);
+    });
+    document.getElementById('card-details').style.display = method === 'stripe' ? 'block' : 'none';
+  }
+
+  function formatCard(input) {
+    let val = input.value.replace(/\D/g,'').slice(0,16);
+    input.value = val.match(/.{1,4}/g)?.join(' ') || val;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initBookingPage();
+    setTimeout(()=>document.querySelectorAll('.animate-up').forEach(el=>el.classList.add('in-view')),200);
+  });
+</script>
+</body>
+</html>
